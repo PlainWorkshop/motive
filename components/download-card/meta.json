@@ -9,5 +9,12 @@
   "tags": ["反馈", "下载", "光效"],
   "target": "vanilla-html",
   "deps": [],
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "variables": [
+    { "key": "fileName", "label": "文件名", "default": "design-system-v2.zip" },
+    { "key": "fileSize", "label": "文件大小", "default": "48.6 MB" },
+    { "key": "remaining", "label": "剩余时间", "default": "剩余 12 秒" },
+    { "key": "--dc-accent", "label": "强调色", "default": "#3b82f6" },
+    { "key": "--dc-accent-2", "label": "高亮色", "default": "#60a5fa" }
+  ]
 }

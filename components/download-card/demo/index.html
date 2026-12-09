@@ -21,11 +21,11 @@
 </head>
 <body>
 <main class="stage">
-  <div class="dc-card" id="card">
+  <div class="dc-card" id="card" data-vars-root>
     <div class="dc-head">
       <div class="dc-file">
-        <div class="dc-name">design-system-v2.zip</div>
-        <div class="dc-meta"><span>48.6 MB</span><i class="dc-eta"></i><span class="dc-eta">剩余 12 秒</span></div>
+        <div class="dc-name" data-bind="fileName">design-system-v2.zip</div>
+        <div class="dc-meta"><span data-bind="fileSize">48.6 MB</span><i class="dc-eta"></i><span class="dc-eta" data-bind="remaining">剩余 12 秒</span></div>
       </div>
       <div class="dc-status">
         <div class="dc-pct">
@@ -74,6 +74,17 @@
   addEventListener('message', function (e) {
     var d = e.data || {};
     if (d.type === 'pcl:theme') { /* 组件固定深色，忽略主题消息 */ }
+    if (d.type === 'pcl:vars' && d.values) {
+      var root = document.querySelector('[data-vars-root]') || document.documentElement;
+      for (var k in d.values) {
+        var v = d.values[k];
+        if (k.indexOf('--') === 0) { root.style.setProperty(k, v); }
+        else {
+          var els = document.querySelectorAll('[data-bind="' + k + '"]');
+          for (var i = 0; i < els.length; i++) els[i].textContent = v;
+        }
+      }
+    }
   });
   try { parent.postMessage({ type: 'pcl:ready' }, '*'); } catch (e) {}
   play();

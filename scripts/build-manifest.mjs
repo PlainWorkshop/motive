@@ -41,7 +41,8 @@ for (const dir of dirs) {
   const html = read('code/markup.html');
   const demoExists = fs.existsSync(path.join(base, 'demo', 'index.html'));
   if (!demoExists) errors.push(`${dir}: missing demo/index.html`);
-  const thumbExists = fs.existsSync(path.join(PUBLIC, 'thumbnails', `${dir}.svg`));
+  const thumbPng = fs.existsSync(path.join(PUBLIC, 'thumbnails', `${dir}.png`));
+  const thumbSvg = fs.existsSync(path.join(PUBLIC, 'thumbnails', `${dir}.svg`));
 
   if (demoExists) {
     const srcDemo = path.join(base, 'demo');
@@ -67,11 +68,12 @@ for (const dir of dirs) {
     version: meta.version || '1.0.0',
     target: meta.target || 'vanilla-html',
     deps: meta.deps || [],
+    variables: meta.variables || [],
     prompt,
     promptCopy,
     css,
     html,
-    thumbnail: thumbExists ? `/thumbnails/${dir}.svg` : '',
+    thumbnail: thumbPng ? `/thumbnails/${dir}.png` : (thumbSvg ? `/thumbnails/${dir}.svg` : ''),
     demoUrl: `/components/${dir}/index.html`,
   });
 }

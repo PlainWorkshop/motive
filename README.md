@@ -48,7 +48,26 @@ npm install
 npm run dev      # 先跑 manifest，再起 Astro 开发服务器
 npm run build    # manifest + 静态构建到 dist/
 npm run preview  # 预览 dist/
+npm run shots    # 用本机 Chrome 截真实缩略图到 public/thumbnails/*.png
 ```
+
+## 变量（可选，Prompt 联动）
+
+在 `meta.json` 里声明 `variables`，详情页会出现变量输入区，改值**实时同步到 iframe 预览**，并在复制时替换 Prompt 中的 `{{key}}` 占位符：
+
+```json
+"variables": [
+  { "key": "fileName", "label": "文件名", "default": "design-system-v2.zip" },
+  { "key": "--dc-accent", "label": "强调色", "default": "#3b82f6" }
+]
+```
+
+预览页（`demo/index.html`）需支持该约定：
+- 根节点加 `data-vars-root`；以 `--` 开头的 key 会作为 CSS 变量写到它上面
+- 需要改文字的节点加 `data-bind="key"`
+- 监听 `postMessage` 的 `{ type: 'pcl:vars', values: {...} }`（download-card 的 demo 可作范本）
+
+> `复制 Prompt` 复制填好变量的提示词；`复制给 AI` 额外拼上技术栈、依赖、可调参数，并注明「只输出完整可运行代码」。
 
 ## 新增一个组件（生成闭环）
 

@@ -63,9 +63,11 @@ const total = manifest.length;
             <div class="panel-head">
               <span class="panel-title">Prompt <span class="badge">主</span></span>
               <div class="panel-actions">
+                <button class="btn" type="button" id="copyAI">复制给 AI</button>
                 <button class="btn" type="button" id="copyPrompt">复制 Prompt</button>
               </div>
             </div>
+            <div class="vars" id="vars" hidden></div>
             <pre class="code-block prompt" id="promptBlock"></pre>
           </section>
 
@@ -101,6 +103,7 @@ const total = manifest.length;
       data.forEach(function (d) { bySlug[d.slug] = d; });
       var frame = document.getElementById('frame');
       var current = null;
+      var varValues = {};
       var previewTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       function syncSeg() {
         Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) {
@@ -115,12 +118,15 @@ const total = manifest.length;
       function sendTheme() {
         try { frame.contentWindow.postMessage({ type: 'pcl:theme', value: previewTheme }, '*'); } catch (e) {}
       }
+      function sendVars() {
+        try { frame.contentWindow.postMessage({ type: 'pcl:vars', values: varValues }, '*'); } catch (e) {}
+      }
       window.addEventListener('message', function (e) {
         if (e.source !== frame.contentWindow) return;
         var d = e.data || {};
-        if (d.type === 'pcl:ready') sendTheme();
+        if (d.type === 'pcl:ready') { sendTheme(); sendVars(); }
       });
-      frame.addEventListener('load', sendTheme);
+      frame.addEventListener('load', function () { sendTheme(); sendVars(); });
 
       function $(id) { return document.getElementById(id); }
 
@@ -139,6 +145,24 @@ const total = manifest.length;
         $('promptBlock').textContent = m.prompt;
         $('codeCss').textContent = m.css;
         $('codeHtml').textContent = m.html;
+
+        var vbox = $('vars'); vbox.innerHTML = ''; varValues = {};
+        if (m.variables && m.variables.length) {
+          vbox.hidden = false;
+          m.variables.forEach(function (v) {
+            var def = (v.default !== undefined && v.default !== null) ? String(v.default) : '';
+            varValues[v.key] = def;
+            var wrap = document.createElement('div'); wrap.className = 'var';
+            var lab = document.createElement('label'); lab.textContent = v.label || v.key;
+            var inp = document.createElement('input'); inp.type = 'text'; inp.value = def;
+            inp.addEventListener('input', function () { varValues[v.key] = inp.value; sendVars(); });
+            wrap.appendChild(lab); wrap.appendChild(inp); vbox.appendChild(wrap);
+          });
+          var hint = document.createElement('div'); hint.className = 'vars-hint';
+          hint.textContent = '修改变量会实时同步到预览，复制时也会带上。';
+          vbox.appendChild(hint);
+        } else { vbox.hidden = true; }
+
         frame.src = m.demoUrl;
         Array.prototype.forEach.call(document.querySelectorAll('.side-item'), function (b) {
           b.classList.toggle('is-active', b.dataset.slug === m.slug);
@@ -195,7 +219,25 @@ const total = manifest.length;
         } else { fallbackCopy(text, done); }
       }
 
-      $('copyPrompt').addEventListener('click', function () { copy(current.promptCopy || current.prompt, this); });
+      function fillVars(text) {
+        var out = text || '';
+        for (var k in varValues) { out = out.split('{{' + k + '}}').join(varValues[k]); }
+        return out;
+      }
+      $('copyPrompt').addEventListener('click', function () { copy(fillVars(current.promptCopy || current.prompt), this); });
+      $('copyAI').addEventListener('click', function () {
+        var deps = (current.deps && current.deps.length) ? current.deps.join(', ') : '无第三方依赖';
+        var varsTxt = '';
+        if (current.variables && current.variables.length) {
+          varsTxt = '\n\n可调参数：\n' + current.variables.map(function (v) {
+            var val = (varValues[v.key] !== undefined) ? varValues[v.key] : v.default;
+            return '- ' + (v.label || v.key) + '（' + v.key + '）= ' + val;
+          }).join('\n');
+        }
+        var text = '请根据下面的组件规范，生成可直接运行的前端代码。\n技术栈：' + (current.target || 'vanilla-html') + '；依赖：' + deps + '。\n要求：只输出完整可运行代码（HTML + CSS + 必要原生 JS），不要解释，严格实现下列动效与验收标准。\n\n'
+          + fillVars(current.promptCopy || current.prompt) + varsTxt;
+        copy(text, this);
+      });
       Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
         b.addEventListener('click', function () {
           copy(b.dataset.copy === 'css' ? current.css : current.html, b);
