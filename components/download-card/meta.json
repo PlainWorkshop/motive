@@ -1,0 +1,13 @@
+{
+  "slug": "download-card",
+  "name": "深色下载卡片",
+  "description": "深色卡片 + 蓝色光点进度 + 完成时炸开与打勾",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 10,
+  "tags": ["反馈", "下载", "光效"],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

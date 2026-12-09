@@ -1,0 +1,105 @@
+/* Download Card — dark theme, blue light-dot progress, burst + check completion */
+.dc-card{
+  --dc-accent:#3b82f6;
+  --dc-accent-2:#60a5fa;
+  --dc-glow:rgba(59,130,246,.6);
+  position:relative;
+  width:360px;
+  max-width:100%;
+  padding:18px 18px 16px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#1a1e26 0%,#15171d 100%);
+  border:.5px solid rgba(255,255,255,.10);
+  color:#e9edf5;
+  font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.04);
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* header */
+.dc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dc-file{min-width:0}
+.dc-name{font-size:14px;font-weight:600;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-meta{margin-top:5px;display:flex;align-items:center;gap:6px;font-size:12px;color:#8a93a6}
+.dc-meta i{width:3px;height:3px;border-radius:50%;background:#5b6170}
+.dc-card.play .dc-eta{animation:dc-fade-out .3s ease-out forwards;animation-delay:4.3s}
+
+/* status: counting percentage -> open button */
+.dc-status{position:relative;flex:0 0 auto;width:58px;height:26px}
+.dc-pct{position:absolute;inset:0}
+.dc-num{position:absolute;right:0;top:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;line-height:26px;font-weight:600;color:var(--dc-accent-2);opacity:0}
+.dc-card.play .dc-num{animation:dc-num-window .78s linear forwards;animation-delay:var(--d,0s)}
+.dc-open{position:absolute;right:0;top:0;height:26px;padding:0 13px;border:0;border-radius:8px;
+  background:var(--dc-accent);color:#fff;font-size:12px;font-weight:600;letter-spacing:.1px;
+  cursor:pointer;opacity:0;transform:translateY(4px);
+  box-shadow:0 6px 16px -6px rgba(59,130,246,.7)}
+.dc-card.play .dc-open{animation:dc-open-in .42s ease-out forwards;animation-delay:4.4s}
+
+/* progress */
+.dc-progress{position:relative;margin:18px 10px 6px;height:3px}
+.dc-track{position:absolute;inset:0;border-radius:99px;background:#262a33;overflow:hidden}
+.dc-fillwrap{position:absolute;left:0;top:0;height:3px;width:0}
+.dc-fill{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#2f6fd0,var(--dc-accent-2))}
+.dc-card.play .dc-fillwrap{animation:dc-grow 4.2s forwards}
+.dc-dot{position:absolute;right:0;top:50%;width:9px;height:9px;border-radius:50%;
+  transform:translate(50%,-50%);
+  background:radial-gradient(circle at 35% 30%,#eaf2ff,#60a5fa 55%,#3b82f6);
+  box-shadow:0 0 8px var(--dc-glow),0 0 18px rgba(59,130,246,.35)}
+.dc-dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.35),transparent 70%)}
+
+/* burst at the end */
+.dc-burst{position:absolute;right:0;top:1.5px;width:9px;height:9px;border-radius:50%;
+  transform:translate(50%,-50%) scale(.4);opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#bfdbfe,#3b82f6 60%,transparent 72%)}
+.dc-card.play .dc-burst{animation:dc-burst .38s ease-out forwards;animation-delay:4.18s}
+
+/* bottom reflection tracking the dot */
+.dc-reflect{position:absolute;left:18px;right:18px;bottom:0;height:1px;pointer-events:none;z-index:1}
+.dc-reflectbar{position:absolute;left:0;top:0;height:1px;width:0;border-radius:99px;
+  background:linear-gradient(90deg,rgba(59,130,246,0),rgba(96,165,250,.75))}
+.dc-card.play .dc-reflectbar{animation:dc-grow 4.2s forwards}
+.dc-reflectglow{position:absolute;right:-40px;top:50%;width:90px;height:22px;
+  transform:translateY(-50%);
+  background:radial-gradient(ellipse at center,rgba(59,130,246,.55),rgba(59,130,246,0) 70%);
+  filter:blur(6px)}
+
+/* completed row: file icon + drawn check */
+.dc-result{display:flex;align-items:center;gap:9px;margin-top:14px;
+  opacity:0;transform:translateY(5px)}
+.dc-card.play .dc-result{animation:dc-in .45s ease-out forwards;animation-delay:4.35s}
+.dc-fileicon{color:#8a93a6;display:inline-flex}
+.dc-check{display:inline-flex;color:#60a5fa}
+.dc-check path{stroke-dasharray:22;stroke-dashoffset:22}
+.dc-card.play .dc-check path{animation:dc-draw .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:4.55s}
+.dc-done-label{font-size:12px;color:#9aa3b2}
+.dc-done-label b{color:#e9edf5;font-weight:600}
+
+@keyframes dc-grow{
+  0%{width:0;animation-timing-function:cubic-bezier(.25,.7,.3,1)}
+  52%{width:56%;animation-timing-function:linear}
+  60%{width:58%;animation-timing-function:cubic-bezier(.2,0,.1,1)}
+  100%{width:100%}
+}
+@keyframes dc-num-window{0%{opacity:0}8%{opacity:1}92%{opacity:1}100%{opacity:0}}
+@keyframes dc-burst{
+  0%{opacity:0;transform:translate(50%,-50%) scale(.4)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(50%,-50%) scale(3.4)}
+}
+@keyframes dc-in{to{opacity:1;transform:translateY(0)}}
+@keyframes dc-open-in{to{opacity:1;transform:translateY(0)}}
+@keyframes dc-draw{to{stroke-dashoffset:0}}
+@keyframes dc-fade-out{to{opacity:0;visibility:hidden}}
+
+@media(prefers-reduced-motion:reduce){
+  .dc-fillwrap,.dc-reflectbar{width:100%}
+  .dc-dot,.dc-burst{display:none}
+  .dc-pct{opacity:0}
+  .dc-open,.dc-result{opacity:1;transform:none}
+  .dc-check path{stroke-dashoffset:0}
+  .dc-card.play .dc-num,.dc-card.play .dc-open,.dc-card.play .dc-result,
+  .dc-card.play .dc-check path,.dc-card.play .dc-burst{animation:none!important}
+}

@@ -44,9 +44,10 @@ for (const dir of dirs) {
   const thumbExists = fs.existsSync(path.join(PUBLIC, 'thumbnails', `${dir}.svg`));
 
   if (demoExists) {
+    const srcDemo = path.join(base, 'demo');
     const outDir = path.join(PUBLIC, 'components', dir);
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.copyFileSync(path.join(base, 'demo', 'index.html'), path.join(outDir, 'index.html'));
+    fs.rmSync(outDir, { recursive: true, force: true });
+    fs.cpSync(srcDemo, outDir, { recursive: true });
   }
 
   // extract the paste-ready prompt section

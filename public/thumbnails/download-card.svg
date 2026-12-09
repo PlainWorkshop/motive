@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="深色下载卡片">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#15171d"/><stop offset="1" stop-color="#0b0c0f"/>
+    </radialGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f6fd0"/><stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect x="140" y="108" width="360" height="184" rx="16" fill="#171a20" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+  <rect x="170" y="134" width="150" height="9" rx="4.5" fill="#dbe2ee" opacity=".85"/>
+  <rect x="170" y="152" width="90" height="6" rx="3" fill="#6b7385" opacity=".7"/>
+  <text x="430" y="144" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#60a5fa" text-anchor="end" font-weight="600">72%</text>
+  <rect x="170" y="214" width="300" height="3" rx="1.5" fill="#262a33"/>
+  <rect x="170" y="214" width="200" height="3" rx="1.5" fill="url(#fill)"/>
+  <circle cx="374" cy="215.5" r="26" fill="url(#glow)" opacity=".8"/>
+  <circle cx="374" cy="215.5" r="6" fill="#dbeafe"/>
+  <circle cx="374" cy="215.5" r="3" fill="#60a5fa"/>
+  <rect x="170" y="248" width="22" height="16" rx="3" fill="none" stroke="#8a93a6" stroke-width="1.4"/>
+  <path d="M196 256l5 5 9-10" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="218" y="253" width="70" height="6" rx="3" fill="#5b6270" opacity=".8"/>
+  <rect x="170" y="290" width="300" height="1" fill="rgba(59,130,246,.25)"/>
+</svg>
