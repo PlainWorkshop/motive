@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的组件库</title>
+
+  <style>
+    /* 基础样式 */
+    :root {
+      --bg: #fafafa;
+      --text: #0d0d0d;
+      --text-muted: #6c6c6c;
+      --card-bg: #ffffff;
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --code-bg: #f5f5f5;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0a0a;
+      --text: #ededed;
+      --text-muted: #a3a3a3;
+      --card-bg: #181818;
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --code-bg: #0f0f0f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部导航 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    [data-theme="dark"] .header {
+      background: rgba(10, 10, 10, 0.8);
+    }
+
+    .header-content {
+      max-width: 100%;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+      transition: background 200ms;
+    }
+
+    .theme-toggle:hover {
+      background: var(--code-bg);
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    /* 卡片网格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 320px);
+      justify-content: center;
+      gap: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, 320px); }
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+    }
+
+    /* 卡片样式 */
+    .card {
+      position: relative;
+      width: 320px;
+      height: 344px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow:
+        var(--card-shadow),
+        inset 0 0 0 1px var(--card-border),
+        inset 0 -1px 0 0 var(--card-border);
+      display: flex;
+      flex-direction: column;
+      transition: background-color 200ms;
+    }
+
+    .card:hover {
+      background: color-mix(in srgb, var(--card-bg) 99%, #000 1%);
+    }
+
+    [data-theme="dark"] .card {
+      background: #181818;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.07);
+    }
+
+    /* 卡片舞台区 */
+    .card-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 24px 24px 0 0;
+      background: var(--code-bg);
+    }
+
+    [data-theme="dark"] .card-stage {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .stage-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Animate 按钮 */
+    .btn-animate {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 32px;
+      padding: 0 16px;
+      background: #17181c;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: all 200ms;
+      opacity: 0;
+    }
+
+    .card:hover .btn-animate {
+      opacity: 1;
+    }
+
+    .btn-animate:hover {
+      background: #2a2a2a;
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    .btn-animate:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    [data-theme="dark"] .btn-animate {
+      background: white;
+      color: #0d0d0d;
+    }
+
+    [data-theme="dark"] .btn-animate:hover {
+      background: #e8e8e8;
+    }
+
+    /* 卡片信息 */
+    .card-meta {
+      padding: 20px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 复制按钮 */
+    .card-copy {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 200ms;
+    }
+
+    .card:hover .card-copy {
+      opacity: 1;
+    }
+
+    .card-copy:hover {
+      background: var(--code-bg);
+    }
+
+    .card-copy svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text);
+    }
+
+    .icon-check {
+      display: none;
+    }
+
+    .card-copy.copied .icon-copy {
+      display: none;
+    }
+
+    .card-copy.copied .icon-check {
+      display: block;
+      stroke: #10b981;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+
+  <!-- 组件样式将在此注入 -->
+  <style id="component-styles"></style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo">▣ 我的组件库</a>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">☾</span> 切换主题
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1 class="hero-title">开发专用组件库</h1>
+      <p class="hero-subtitle">精选 UI 组件，附带完整代码和 AI Prompt 模板</p>
+    </div>
+
+    <div class="grid" id="cardsGrid">
+      <!-- 卡片将通过 JavaScript 生成 -->
+    </div>
+  </div>
+
+  <footer>
+    <p>个人组件库 - 基于开源项目构建 | 仅供个人开发使用</p>
+  </footer>
+
+  <script src="components/data.js"></script>
+  <script src="assets/cards.js"></script>
+</body>
+</html>

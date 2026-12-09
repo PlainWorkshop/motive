@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import manifest from '../data/manifest.json';
+
+const cats = [...new Set(manifest.map((m) => m.categoryLabel))];
+const total = manifest.length;
+const catCount = cats.length;
+---
+<Base title="Motive · 提示词驱动的组件库" description="一个 Prompt 优先的个人组件库：每个组件都附带可直接复用的 Prompt，纯前端、零依赖。">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow"><span class="dot"></span> Prompt-first component library</span>
+        <h1>更少重复，<em>更多创造</em></h1>
+        <p>每个组件都附带可直接复用的 Prompt——复制即生成同类效果，样式随你带走。纯前端、零依赖，动效克制可靠。</p>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="q" type="search" placeholder="搜索组件、效果或 Prompt 关键词…" autocomplete="off" aria-label="搜索组件" />
+          <span class="kbd">/</span>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip is-active" data-cat="all" type="button">全部</button>
+          {cats.map((c) => <button class="chip" data-cat={c} type="button">{c}</button>)}
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">{total}</div><div class="l">精选组件</div></div>
+          <div class="stat"><div class="n">{catCount}</div><div class="l">分类</div></div>
+          <div class="stat"><div class="n">0</div><div class="l">第三方依赖</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">精选组件</h2>
+          <div class="section-sub">每个组件都附带可复用的 Prompt，点击卡片进入组件库</div>
+        </div>
+        <a class="btn btn-ghost" href="/library/">浏览全部 ↗</a>
+      </div>
+      <div class="cards" id="cards">
+        {manifest.map((m) => (
+          <a class="card" href={`/library/?c=${m.slug}`} data-name={m.name} data-desc={m.description} data-cat={m.categoryLabel} data-tags={m.tags.join(' ')}>
+            <div class="card-media">
+              {m.thumbnail ? <img src={m.thumbnail} alt={`${m.name} 预览`} loading="lazy" width="640" height="400" /> : null}
+            </div>
+            <div class="card-body">
+              <h3>{m.name}</h3>
+              <p>{m.description}</p>
+              <div class="tags">
+                <span class="tag accent">{m.categoryLabel}</span>
+                <span class="tag">{m.deps && m.deps.length ? m.deps.join(' · ') : '零依赖'}</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="section-sub" id="empty" hidden style="margin-top:var(--space-5)">没有匹配的组件，换个关键词试试。</p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var q = document.getElementById('q');
+    var chips = document.querySelectorAll('#chips .chip');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+    var empty = document.getElementById('empty');
+    var cat = 'all';
+
+    function apply() {
+      var s = (q.value || '').trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (c) {
+        var hitCat = cat === 'all' || c.dataset.cat === cat;
+        var hay = (c.dataset.name + ' ' + c.dataset.desc + ' ' + c.dataset.tags).toLowerCase();
+        var hitText = !s || hay.indexOf(s) >= 0;
+        var show = hitCat && hitText;
+        c.style.display = show ? '' : 'none';
+        if (show) shown++;
+      });
+      empty.hidden = shown !== 0;
+    }
+
+    q.addEventListener('input', apply);
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        chips.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        cat = b.dataset.cat;
+        apply();
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+  })();
+</script>

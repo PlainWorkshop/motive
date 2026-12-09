@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文本状态切换 · 预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--pg-bg:#f4f5f7;--pg-ink:#191b21;--pg-sub:#6b7280;--pg-line:rgba(16,24,40,.1);--pg-btn:#ffffff}
+html[data-theme="dark"]{--pg-bg:#0e1014;--pg-ink:#e7e9ef;--pg-sub:#98a1b0;--pg-line:rgba(255,255,255,.12);--pg-btn:#1a1e26}
+body{font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--pg-bg);color:var(--pg-ink);display:flex;flex-direction:column;transition:background .22s,color .22s}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:26px;min-height:0;overflow:hidden;background-image:radial-gradient(circle,color-mix(in srgb,var(--pg-ink) 8%,transparent) 1px,transparent 1px);background-size:18px 18px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;border-top:1px solid var(--pg-line)}
+.bar button{cursor:pointer;font:500 13px inherit;padding:7px 14px;border-radius:9px;border:1px solid var(--pg-line);background:var(--pg-btn);color:var(--pg-ink)}
+.bar button:hover{filter:brightness(.97)}
+.bar .hint{font-size:12px;color:var(--pg-sub)}
+/* Transitions.dev — Text states swap */
+
+:root {
+  --text-swap-dur: 150ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+}
+
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter    var(--text-swap-dur) var(--text-swap-ease),
+    opacity   var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+.t-text-swap.is-enter-start {
+  transform: translateY(var(--text-swap-translate-y));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap { transition: none !important; }
+}
+.demo-icon-btn{position:relative;display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;border:1px solid var(--pg-line);background:var(--pg-btn);color:var(--pg-ink);cursor:pointer}
+.t-badge-dot{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.demo-card{display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#f8fafc);border:1px solid rgba(16,24,40,.08);color:#475569;font-size:13px;box-shadow:0 12px 30px -14px rgba(15,23,42,.3)}
+html[data-theme="dark"] .demo-card{background:linear-gradient(135deg,#171c27,#10131a);border-color:rgba(255,255,255,.1);color:#9aa3b2}
+.demo-modal{width:280px;padding:22px;border-radius:16px;background:var(--pg-btn);box-shadow:0 24px 60px -18px rgba(0,0,0,.45);text-align:center}
+.demo-modal h4{margin:0 0 6px;font-size:15px;color:var(--pg-ink)}
+.demo-modal p{margin:0;font-size:13px;color:var(--pg-sub);line-height:1.6}
+.demo-anchor{position:relative;display:inline-block}
+.t-dropdown{position:absolute;top:calc(100% + 8px);left:0}
+.demo-menu{width:200px;padding:6px;border-radius:12px;background:var(--pg-btn);border:1px solid var(--pg-line);box-shadow:0 18px 44px -18px rgba(0,0,0,.35)}
+.demo-menu a{display:block;padding:9px 12px;border-radius:8px;font-size:13px;color:var(--pg-ink);text-decoration:none}
+.demo-menu a:hover{background:rgba(127,127,127,.12)}
+.demo-trigger{padding:9px 14px;border-radius:9px;border:1px solid var(--pg-line);background:var(--pg-btn);color:var(--pg-ink);font-size:13px;cursor:pointer}
+.t-modal-overlay[data-state="closed"]{pointer-events:none}
+.demo-input{width:250px;padding:11px 14px;border-radius:10px;border:1px solid var(--pg-line);background:var(--pg-btn);color:var(--pg-ink);font-size:14px;outline:none}
+.demo-input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.demo-panel-wrap{width:300px;border-radius:16px;overflow:hidden;border:1px solid var(--pg-line);background:var(--pg-btn)}
+.demo-panel{padding:20px;font-size:13px;line-height:1.7;color:var(--pg-sub)}
+.t-icon-swap .t-icon{display:grid;place-items:center;width:46px;height:46px;color:var(--pg-ink)}
+.demo-text{font-size:15px;color:var(--pg-ink);font-weight:500}
+
+</style>
+</head>
+<body>
+<main class="stage"><span class="t-text-swap demo-text">处理中…</span></main>
+<footer class="bar"><button id="act" type="button">切换文本</button><span class="hint">Y 轴滑动 + 模糊 + 淡入淡出</span></footer>
+<script>
+(function(){
+  function applyTheme(t){ if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t); }
+  addEventListener('message', function(e){ var d=e.data||{}; if(d && d.type==='pcl:theme'){ applyTheme(d.value); } });
+  try { parent.postMessage({type:'pcl:ready'}, '*'); } catch(err){}
+  var act = document.getElementById('act');
+  var el=document.querySelector('.t-text-swap'),i=0,texts=['处理中…','已完成','已保存'];act.onclick=function(){el.classList.add('is-exit');setTimeout(function(){i=(i+1)%texts.length;el.textContent=texts[i];el.classList.add('is-enter-start');void el.offsetWidth;el.classList.remove('is-exit');el.classList.remove('is-enter-start');},150);};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+# Motive · 提示词驱动的组件库
+
+一个 **Prompt 优先**的个人动效组件库：每个组件都附带一段可直接复用的 Prompt，详情页的主信息是 Prompt，源码降为折叠的次要信息。纯前端、零第三方依赖，深色 / 浅色双主题。
+
+> 在旧版（Transitions.dev 改的纯静态页）基础上重构：Astro 静态壳 + 原生 HTML/CSS/JS 组件 + 自建设计系统，第三方 logo / 封面全部自制。
+
+## 技术栈
+
+- **Astro 5**（静态输出，几乎不发客户端 JS）
+- 组件：**原生 HTML + CSS + 最少 JS**，跑在 `sandbox="allow-scripts"` 的 iframe 里（与主站完全隔离）
+- 设计系统：自建 CSS 变量（颜色 / 间距 / 圆角 / 阴影 / 字号 / 缓动），无外部字体、无第三方图标
+
+## 页面
+
+- `/` 首页：Hero + 搜索 + 分类筛选 + 精选组件网格（静态缩略图，无 live iframe）
+- `/library/?c=<slug>` 组件库：左侧分类侧栏（可搜索）+ 右侧详情
+  - 实时预览（1 个 iframe，可切浅色 / 深色，跟随站点主题）
+  - **Prompt**（主）：完整规范，一键复制
+  - 源码（次）：CSS / HTML，默认折叠
+
+## 目录结构
+
+```
+components/<slug>/          # 每个组件一个文件夹（唯一真源）
+  meta.json                 # slug/name/description/category/tags/version/target/deps/order
+  prompt.md                 # 主 Prompt（frontmatter: target/deps/variables/tags/version + 目标/完整提示词/技术约束/验收）
+  demo/index.html           # 可运行预览（自包含，跑在 sandbox iframe）
+  code/styles.css           # 展示/复制用的 CSS
+  code/markup.html          # 展示/复制用的 HTML
+scripts/
+  seed-components.mjs       # 从旧 data.js 生成 9 个组件目录 + 缩略图（一次性迁移用）
+  build-manifest.mjs        # 校验组件目录 → 生成 src/data/manifest.json + 搜索索引 + 拷贝 demo 到 public/
+src/
+  pages/index.astro
+  pages/library.astro
+  layouts/Base.astro
+  styles/global.css
+  data/manifest.json        # 构建产物（git 忽略）
+public/
+  thumbnails/<slug>.svg      # 自绘缩略图
+  components/<slug>/         # 构建时从 demo/ 拷贝（git 忽略）
+```
+
+## 开发
+
+```bash
+npm install
+npm run dev      # 先跑 manifest，再起 Astro 开发服务器
+npm run build    # manifest + 静态构建到 dist/
+npm run preview  # 预览 dist/
+```
+
+## 新增一个组件（生成闭环）
+
+收到一个「灵感 / 提示词」后，新增 `components/<slug>/`：
+
+1. `meta.json`：填 `slug/name/description/category/tags/version/target/deps/order`
+2. `prompt.md`：frontmatter + `## 目标 / ## 完整提示词 / ## 技术约束 / ## 验收`
+3. `demo/index.html`：自包含预览页（内联 CSS + 组件 HTML + 一个状态切换按钮，监听 `pcl:theme` 消息切主题）
+4. `code/styles.css` + `code/markup.html`：可复制源码
+5. `public/thumbnails/<slug>.svg`：自绘封面
+6. `npm run build` —— 构建会自动校验（slug 重复、缺文件、路径非法直接失败），页面与搜索自动收录。
+
+> 也可以直接把提示词发给 AI，让它按上面规范落目录；`build` 通过即自动上线。
+
+## Prompt 规范
+
+- `target`：目标框架（当前统一 `vanilla-html`）
+- `deps`：依赖（统一 `[]`，强制零依赖）
+- `variables`：运行时可调变量
+- 正文含「完整提示词 + 技术约束 + 验收」——复制出去能稳定复现同款效果
+
+## 许可 / 素材
+
+站点 logo、缩略图、设计系统均为自建；组件源码为自写实现（旧库仅作动效思路参考，不复用其 CSS / 图形资产）。

@@ -1,0 +1,16 @@
+{
+  "slug": "error-shake",
+  "name": "错误抖动",
+  "description": "输入验证失败的抖动反馈",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 6,
+  "tags": [
+    "反馈",
+    "错误抖动"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

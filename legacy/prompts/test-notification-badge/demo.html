@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Badge Component Demo</title>
+  <style>
+    /* Import component styles */
+    :root {
+      --t-badge-bg: #ef4444;
+      --t-badge-text: #ffffff;
+      --t-badge-size: 20px;
+      --t-badge-font-size: 12px;
+      --t-badge-offset: -8px;
+      --t-badge-slide-duration: 260ms;
+      --t-badge-bounce-duration: 500ms;
+      --t-badge-shrink-duration: 180ms;
+      --t-badge-blur-amount: 2px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --t-badge-bg: #dc2626;
+        --t-badge-text: #fef2f2;
+      }
+
+      body {
+        background-color: #1a1a1a;
+        color: #e5e5e5;
+      }
+
+      .demo-card {
+        background-color: #2a2a2a;
+        border-color: #3a3a3a;
+      }
+
+      button {
+        background-color: #3a3a3a;
+        color: #e5e5e5;
+        border-color: #4a4a4a;
+      }
+
+      button:hover {
+        background-color: #4a4a4a;
+      }
+    }
+
+    .t-badge-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .t-badge {
+      position: absolute;
+      top: var(--t-badge-offset);
+      right: var(--t-badge-offset);
+      min-width: var(--t-badge-size);
+      height: var(--t-badge-size);
+      padding: 0 6px;
+      background-color: var(--t-badge-bg);
+      color: var(--t-badge-text);
+      font-size: var(--t-badge-font-size);
+      font-weight: 600;
+      line-height: var(--t-badge-size);
+      text-align: center;
+      border-radius: calc(var(--t-badge-size) / 2);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes t-badge-slide-in {
+      from {
+        opacity: 0;
+        transform: translate(12px, -12px) scale(0.3);
+      }
+      to {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+    }
+
+    @keyframes t-badge-bounce {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes t-badge-shrink-blur {
+      from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+      to {
+        opacity: 0;
+        transform: scale(0.3);
+        filter: blur(var(--t-badge-blur-amount));
+      }
+    }
+
+    .t-badge[data-open="true"] {
+      display: flex;
+      animation:
+        t-badge-slide-in var(--t-badge-slide-duration) ease-out,
+        t-badge-bounce var(--t-badge-bounce-duration) cubic-bezier(0.34, 1.36, 0.64, 1) var(--t-badge-slide-duration);
+    }
+
+    .t-badge[data-open="false"] {
+      display: flex;
+      animation: t-badge-shrink-blur var(--t-badge-shrink-duration) ease-in forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .t-badge[data-open="true"] {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .t-badge[data-open="false"] {
+        animation: none;
+        opacity: 0;
+        transition: opacity 0.2s ease-in;
+      }
+
+      @keyframes t-badge-slide-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes t-badge-bounce {
+        0%, 50%, 100% { transform: none; }
+      }
+
+      @keyframes t-badge-shrink-blur {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+    }
+
+    .t-badge--small {
+      --t-badge-size: 16px;
+      --t-badge-font-size: 10px;
+      --t-badge-offset: -6px;
+    }
+
+    .t-badge--large {
+      --t-badge-size: 24px;
+      --t-badge-font-size: 14px;
+      --t-badge-offset: -10px;
+    }
+
+    .t-badge--success {
+      --t-badge-bg: #10b981;
+    }
+
+    .t-badge--warning {
+      --t-badge-bg: #f59e0b;
+    }
+
+    .t-badge--info {
+      --t-badge-bg: #3b82f6;
+    }
+
+    /* Demo page styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      padding: 40px 20px;
+      background-color: #f5f5f5;
+      color: #1a1a1a;
+    }
+
+    .demo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .demo-card {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .demo-card h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .demo-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .demo-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-placeholder {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #2563eb;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    code {
+      background-color: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      code {
+        background-color: #3a3a3a;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>Notification Badge Component</h1>
+    <p class="subtitle">Interactive demo with diagonal slide-in, bounce, and blur-out animations</p>
+
+    <div class="demo-grid">
+      <!-- Basic Example -->
+      <div class="demo-card">
+        <h2>Basic Badge</h2>
+        <div class="demo-content">
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder">🔔</div>
+              <span class="t-badge" id="badge-1" data-open="false">5</span>
+            </div>
+            <div class="controls">
+              <button onclick="showBadge('badge-1')">Show</button>
+              <button onclick="hideBadge('badge-1')">Hide</button>
+              <button onclick="updateBadge('badge-1')">Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size Variants -->
+      <div class="demo-card">
+        <h2>Size Variants</h2>
+        <div class="demo-content">
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder" style="width: 40px; height: 40px; font-size: 20px;">📧</div>
+              <span class="t-badge t-badge--small" id="badge-small" data-open="false">3</span>
+            </div>
+            <button onclick="showBadge('badge-small')">Small</button>
+          </div>
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder" style="width: 56px; height: 56px; font-size: 28px;">💬</div>
+              <span class="t-badge t-badge--large" id="badge-large" data-open="false">99+</span>
+            </div>
+            <button onclick="showBadge('badge-large')">Large</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Variants -->
+      <div class="demo-card">
+        <h2>Color Variants</h2>
+        <div class="demo-content">
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">✓</div>
+              <span class="t-badge t-badge--success" id="badge-success" data-open="false">2</span>
+            </div>
+            <button onclick="showBadge('badge-success')">Success</button>
+          </div>
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">⚠</div>
+              <span class="t-badge t-badge--warning" id="badge-warning" data-open="false">7</span>
+            </div>
+            <button onclick="showBadge('badge-warning')">Warning</button>
+          </div>
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">ℹ</div>
+              <span class="t-badge t-badge--info" id="badge-info" data-open="false">12</span>
+            </div>
+            <button onclick="showBadge('badge-info')">Info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto Demo -->
+      <div class="demo-card">
+        <h2>Auto Sequence</h2>
+        <div class="demo-content">
+          <div class="demo-item">
+            <div class="t-badge-container">
+              <div class="icon-placeholder">🎯</div>
+              <span class="t-badge" id="badge-auto" data-open="false">1</span>
+            </div>
+            <button onclick="startAutoDemo()">Start Auto Demo</button>
+          </div>
+          <p style="font-size: 13px; color: #666; margin-top: 8px;">
+            Demonstrates show → update → hide sequence
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <h2>Usage Example</h2>
+      <pre style="background: #f5f5f5; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px;"><code>&lt;div class="t-badge-container"&gt;
+  &lt;button&gt;Notifications&lt;/button&gt;
+  &lt;span class="t-badge" data-open="false"&gt;5&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  // Show badge
+  badge.setAttribute('data-open', 'true');
+
+  // Hide badge
+  badge.setAttribute('data-open', 'false');
+
+  // Update count
+  badge.textContent = newCount;
+&lt;/script&gt;</code></pre>
+    </div>
+  </div>
+
+  <script>
+    let counters = {};
+
+    function showBadge(id) {
+      const badge = document.getElementById(id);
+      if (!badge) return;
+
+      if (!counters[id]) {
+        counters[id] = parseInt(badge.textContent) || 1;
+      }
+
+      badge.setAttribute('data-open', 'true');
+    }
+
+    function hideBadge(id) {
+      const badge = document.getElementById(id);
+      if (!badge) return;
+
+      badge.setAttribute('data-open', 'false');
+
+      // Reset display after animation completes
+      setTimeout(() => {
+        if (badge.getAttribute('data-open') === 'false') {
+          badge.style.display = 'none';
+        }
+      }, 180);
+    }
+
+    function updateBadge(id) {
+      const badge = document.getElementById(id);
+      if (!badge) return;
+
+      if (!counters[id]) {
+        counters[id] = parseInt(badge.textContent) || 1;
+      }
+
+      counters[id]++;
+      badge.textContent = counters[id];
+
+      // If already showing, trigger a quick bounce
+      if (badge.getAttribute('data-open') === 'true') {
+        badge.style.animation = 'none';
+        setTimeout(() => {
+          badge.style.animation = '';
+          badge.setAttribute('data-open', 'false');
+          setTimeout(() => {
+            badge.setAttribute('data-open', 'true');
+          }, 50);
+        }, 10);
+      } else {
+        showBadge(id);
+      }
+    }
+
+    function startAutoDemo() {
+      const badge = document.getElementById('badge-auto');
+      let count = 1;
+
+      // Show
+      badge.textContent = count;
+      showBadge('badge-auto');
+
+      // Update after 1.5s
+      setTimeout(() => {
+        count++;
+        badge.textContent = count;
+        updateBadge('badge-auto');
+      }, 1500);
+
+      // Update again after 3s
+      setTimeout(() => {
+        count++;
+        badge.textContent = count;
+        updateBadge('badge-auto');
+      }, 3000);
+
+      // Hide after 4.5s
+      setTimeout(() => {
+        hideBadge('badge-auto');
+      }, 4500);
+
+      // Reset after 5s
+      setTimeout(() => {
+        badge.textContent = '1';
+        count = 1;
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+---
+import Base from '../layouts/Base.astro';
+import manifest from '../data/manifest.json';
+
+const groups = [];
+for (const m of manifest) {
+  let g = groups.find((x) => x.label === m.categoryLabel);
+  if (!g) { g = { label: m.categoryLabel, items: [] }; groups.push(g); }
+  g.items.push(m);
+}
+const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
+---
+<Base title="组件库 · Motive" description="Prompt 优先的组件库：左侧分类，右侧实时预览、可复用 Prompt 与源码。">
+  <div class="container">
+    <div class="lib">
+      <aside class="lib-sidebar" aria-label="组件导航">
+        <div class="side-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="sideSearch" type="search" placeholder="搜索组件…" autocomplete="off" aria-label="搜索组件" />
+        </div>
+        {groups.map((g) => (
+          <div class="side-group" data-group>
+            <div class="side-group-title"><span>{g.label}</span><span>{g.items.length}</span></div>
+            {g.items.map((m) => (
+              <button class="side-item" type="button" data-slug={m.slug} data-search={`${m.name} ${m.description} ${m.tags.join(' ')}`}>
+                <span class="dot"></span><span>{m.name}</span>
+              </button>
+            ))}
+          </div>
+        ))}
+      </aside>
+
+      <main class="lib-main">
+        <article class="detail" aria-live="polite">
+          <div class="detail-head">
+            <div class="detail-cat" id="d-cat"></div>
+            <h1 class="detail-title" id="d-title"></h1>
+            <p class="detail-desc" id="d-desc"></p>
+            <div class="detail-meta" id="d-meta"></div>
+          </div>
+
+          <div class="preview">
+            <div class="preview-toolbar">
+              <span class="label">实时预览</span>
+              <div class="seg" id="seg" role="group" aria-label="预览主题">
+                <button type="button" data-t="light" class="is-active">浅色</button>
+                <button type="button" data-t="dark">深色</button>
+              </div>
+              <a class="btn btn-ghost" id="d-open" href="#" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+            </div>
+            <div class="preview-frame">
+              <iframe id="frame" sandbox="allow-scripts" title="组件实时预览" loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Prompt <span class="badge">主</span></span>
+              <div class="panel-actions">
+                <button class="btn" type="button" id="copyPrompt">复制 Prompt</button>
+              </div>
+            </div>
+            <pre class="code-block prompt" id="promptBlock"></pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <span class="panel-title">源码（次）</span>
+              <div class="panel-actions">
+                <button class="btn" type="button" id="toggleCode">展开 / 收起</button>
+              </div>
+            </div>
+            <div id="codeWrap" hidden>
+              <div class="subblock">
+                <div class="subhead"><span>CSS</span><button class="btn" type="button" data-copy="css">复制</button></div>
+                <pre class="code-block" id="codeCss"></pre>
+              </div>
+              <div class="subblock">
+                <div class="subhead"><span>HTML</span><button class="btn" type="button" data-copy="html">复制</button></div>
+                <pre class="code-block" id="codeHtml"></pre>
+              </div>
+            </div>
+          </section>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="manifest" set:html={safe}></script>
+  <script is:inline>
+    (function () {
+      var data;
+      try { data = JSON.parse(document.getElementById('manifest').textContent); } catch (e) { return; }
+      var bySlug = {};
+      data.forEach(function (d) { bySlug[d.slug] = d; });
+      var frame = document.getElementById('frame');
+      var current = null;
+      var previewTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      function syncSeg() {
+        Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) {
+          b.classList.toggle('is-active', b.dataset.t === previewTheme);
+        });
+      }
+      window.addEventListener('pcl:themechange', function (e) {
+        previewTheme = e.detail === 'dark' ? 'dark' : 'light';
+        syncSeg(); sendTheme();
+      });
+
+      function sendTheme() {
+        try { frame.contentWindow.postMessage({ type: 'pcl:theme', value: previewTheme }, '*'); } catch (e) {}
+      }
+      window.addEventListener('message', function (e) {
+        if (e.source !== frame.contentWindow) return;
+        var d = e.data || {};
+        if (d.type === 'pcl:ready') sendTheme();
+      });
+      frame.addEventListener('load', sendTheme);
+
+      function $(id) { return document.getElementById(id); }
+
+      function render(slug, updateUrl) {
+        var m = bySlug[slug] || data[0];
+        if (!m) return;
+        current = m;
+        $('d-cat').textContent = m.categoryLabel;
+        $('d-title').textContent = m.name;
+        $('d-desc').textContent = m.description;
+        $('d-meta').innerHTML = '<span class="tag accent">' + m.categoryLabel + '</span>'
+          + '<span class="tag">v' + m.version + '</span>'
+          + '<span class="tag">' + (m.deps && m.deps.length ? m.deps.join(' · ') : '零依赖') + '</span>';
+        $('d-open').href = m.demoUrl;
+        $('promptBlock').textContent = m.prompt;
+        $('codeCss').textContent = m.css;
+        $('codeHtml').textContent = m.html;
+        frame.src = m.demoUrl;
+        Array.prototype.forEach.call(document.querySelectorAll('.side-item'), function (b) {
+          b.classList.toggle('is-active', b.dataset.slug === m.slug);
+        });
+        document.title = m.name + ' · Motive';
+        if (updateUrl !== false) {
+          try { history.replaceState(null, '', '?c=' + encodeURIComponent(m.slug)); } catch (e) {}
+        }
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('.side-item'), function (b) {
+        b.addEventListener('click', function () { render(b.dataset.slug); });
+      });
+
+      var si = document.getElementById('sideSearch');
+      si.addEventListener('input', function () {
+        var q = (si.value || '').trim().toLowerCase();
+        Array.prototype.forEach.call(document.querySelectorAll('.side-group'), function (g) {
+          var any = false;
+          Array.prototype.forEach.call(g.querySelectorAll('.side-item'), function (b) {
+            var hit = !q || (b.dataset.search || '').toLowerCase().indexOf(q) >= 0 || b.textContent.toLowerCase().indexOf(q) >= 0;
+            b.style.display = hit ? '' : 'none';
+            if (hit) any = true;
+          });
+          g.style.display = any ? '' : 'none';
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) {
+        b.addEventListener('click', function () {
+          previewTheme = b.dataset.t;
+          Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (x) {
+            x.classList.toggle('is-active', x === b);
+          });
+          sendTheme();
+        });
+      });
+
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+      function copy(text, btn) {
+        var done = function () {
+          var t = btn.textContent;
+          btn.textContent = '已复制'; btn.classList.add('copy-ok');
+          setTimeout(function () { btn.textContent = t; btn.classList.remove('copy-ok'); }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+        } else { fallbackCopy(text, done); }
+      }
+
+      $('copyPrompt').addEventListener('click', function () { copy(current.promptCopy || current.prompt, this); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+        b.addEventListener('click', function () {
+          copy(b.dataset.copy === 'css' ? current.css : current.html, b);
+        });
+      });
+      $('toggleCode').addEventListener('click', function () {
+        var w = $('codeWrap');
+        w.hidden = !w.hidden;
+        this.textContent = w.hidden ? '展开 / 收起' : '收起';
+      });
+
+      var c = new URLSearchParams(location.search).get('c');
+      syncSeg();
+      render(bySlug[c] ? c : data[0].slug, false);
+    })();
+  </script>
+</Base>

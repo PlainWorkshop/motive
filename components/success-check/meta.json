@@ -1,0 +1,16 @@
+{
+  "slug": "success-check",
+  "name": "成功勾选",
+  "description": "淡入 + 旋转 + 模糊 + Y轴弹跳 + SVG路径绘制",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 2,
+  "tags": [
+    "反馈",
+    "成功勾选"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

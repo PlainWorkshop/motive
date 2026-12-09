@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="文本状态切换">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f4fb"/><stop offset="1" stop-color="#eaf0fb"/>
+    </linearGradient>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="rgba(99,102,241,.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <rect x="250" y="150" width="140" height="18" rx="9" fill="#dbe0f5"/>
+        <rect x="250" y="196" width="150" height="18" rx="9" fill="rgba(109,106,248,.35)" stroke="#6d6af8" stroke-width="2"/>
+        <path d="M430 159v-30M430 129l-9 9M430 129l9 9M430 205v30M430 235l-9-9M430 235l9-9" stroke="#6d6af8" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

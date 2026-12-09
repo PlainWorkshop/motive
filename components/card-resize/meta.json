@@ -1,0 +1,16 @@
+{
+  "slug": "card-resize",
+  "name": "卡片尺寸调整",
+  "description": "平滑的宽高过渡动画",
+  "category": "layout",
+  "categoryLabel": "布局",
+  "categoryOrder": 2,
+  "order": 3,
+  "tags": [
+    "布局",
+    "卡片尺寸调整"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

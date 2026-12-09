@@ -1,0 +1,29 @@
+/* Transitions.dev — Error shake */
+
+:root {
+  --shake-dur: 400ms;
+  --shake-distance-small: 6px;
+  --shake-distance-large: 8px;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes t-error-shake {
+  0%, 100% { transform: translateX(0); }
+  10%      { transform: translateX(calc(-1 * var(--shake-distance-large))); }
+  20%      { transform: translateX(var(--shake-distance-large)); }
+  30%      { transform: translateX(calc(-1 * var(--shake-distance-large))); }
+  40%      { transform: translateX(var(--shake-distance-small)); }
+  50%      { transform: translateX(calc(-1 * var(--shake-distance-small))); }
+  60%      { transform: translateX(var(--shake-distance-small)); }
+  70%      { transform: translateX(calc(-1 * var(--shake-distance-small))); }
+  80%      { transform: translateX(var(--shake-distance-small)); }
+  90%      { transform: translateX(0); }
+}
+
+.t-error-shake[data-error="true"] {
+  animation: t-error-shake var(--shake-dur) var(--shake-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-error-shake { animation: none !important; }
+}

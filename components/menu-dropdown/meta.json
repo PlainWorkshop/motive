@@ -1,0 +1,16 @@
+{
+  "slug": "menu-dropdown",
+  "name": "下拉菜单",
+  "description": "原点感知的缩放动画",
+  "category": "overlay",
+  "categoryLabel": "浮层",
+  "categoryOrder": 3,
+  "order": 5,
+  "tags": [
+    "浮层",
+    "下拉菜单"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

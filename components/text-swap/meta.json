@@ -1,0 +1,16 @@
+{
+  "slug": "text-swap",
+  "name": "文本状态切换",
+  "description": "Y轴滑动 + 模糊 + 淡入淡出",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 9,
+  "tags": [
+    "反馈",
+    "文本状态切换"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

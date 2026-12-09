@@ -1,0 +1,43 @@
+/* Transitions.dev — Modal open/close */
+
+:root {
+  --modal-open-dur: 250ms;
+  --modal-close-dur: 150ms;
+  --modal-scale: 0.96;
+  --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--modal-close-dur) var(--modal-ease);
+}
+
+.t-modal-overlay[data-state="open"] {
+  opacity: 1;
+  transition-duration: var(--modal-open-dur);
+}
+
+.t-modal {
+  transform: scale(var(--modal-scale));
+  opacity: 0;
+  transition:
+    transform var(--modal-close-dur) var(--modal-ease),
+    opacity   var(--modal-close-dur) var(--modal-ease);
+}
+
+.t-modal-overlay[data-state="open"] .t-modal {
+  transform: scale(1);
+  opacity: 1;
+  transition-duration: var(--modal-open-dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-modal-overlay, .t-modal { transition: none !important; }
+  .t-modal { transform: none !important; }
+}

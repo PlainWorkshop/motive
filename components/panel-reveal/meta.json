@@ -1,0 +1,16 @@
+{
+  "slug": "panel-reveal",
+  "name": "面板展开",
+  "description": "Y轴滑动 + 淡入淡出 + 模糊",
+  "category": "layout",
+  "categoryLabel": "布局",
+  "categoryOrder": 2,
+  "order": 7,
+  "tags": [
+    "布局",
+    "面板展开"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

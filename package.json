@@ -1,0 +1,16 @@
+{
+  "name": "prompt-component-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node scripts/seed-components.mjs",
+    "manifest": "node scripts/build-manifest.mjs",
+    "dev": "node scripts/build-manifest.mjs && astro dev",
+    "build": "node scripts/build-manifest.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

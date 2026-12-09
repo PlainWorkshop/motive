@@ -1,0 +1,16 @@
+{
+  "slug": "notification-badge",
+  "name": "通知徽章",
+  "description": "对角线滑入 + 弹性弹出效果",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 1,
+  "tags": [
+    "反馈",
+    "通知徽章"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}
