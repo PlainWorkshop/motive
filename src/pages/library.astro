@@ -9,11 +9,13 @@ for (const m of manifest) {
   g.items.push(m);
 }
 const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
+const total = manifest.length;
 ---
 <Base title="组件库 · Motive" description="Prompt 优先的组件库：左侧分类，右侧实时预览、可复用 Prompt 与源码。">
   <div class="container">
-    <div class="lib">
+    <div class="lib" id="lib" data-view="list">
       <aside class="lib-sidebar" aria-label="组件导航">
+        <div class="lib-mobile-head"><span class="m-title">组件库</span><span class="m-sub">{total} 个组件</span></div>
         <div class="side-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <input id="sideSearch" type="search" placeholder="搜索组件…" autocomplete="off" aria-label="搜索组件" />
@@ -31,6 +33,10 @@ const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
       </aside>
 
       <main class="lib-main">
+        <div class="mobile-topbar">
+          <button class="back-btn" type="button" id="backBtn">← 全部组件</button>
+          <span class="m-current" id="mCurrent"></span>
+        </div>
         <article class="detail" aria-live="polite">
           <div class="detail-head">
             <div class="detail-cat" id="d-cat"></div>
@@ -129,6 +135,7 @@ const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
           + '<span class="tag">v' + m.version + '</span>'
           + '<span class="tag">' + (m.deps && m.deps.length ? m.deps.join(' · ') : '零依赖') + '</span>';
         $('d-open').href = m.demoUrl;
+        if ($('mCurrent')) $('mCurrent').textContent = m.name;
         $('promptBlock').textContent = m.prompt;
         $('codeCss').textContent = m.css;
         $('codeHtml').textContent = m.html;
@@ -143,7 +150,7 @@ const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
       }
 
       Array.prototype.forEach.call(document.querySelectorAll('.side-item'), function (b) {
-        b.addEventListener('click', function () { render(b.dataset.slug); });
+        b.addEventListener('click', function () { render(b.dataset.slug); if (mq.matches) setView('detail'); });
       });
 
       var si = document.getElementById('sideSearch');
@@ -200,9 +207,22 @@ const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
         this.textContent = w.hidden ? '展开 / 收起' : '收起';
       });
 
+      var lib = document.getElementById('lib');
+      var mq = window.matchMedia('(max-width:820px)');
+      function setView(v) {
+        lib.dataset.view = v;
+        document.body.classList.toggle('m-detail', v === 'detail' && mq.matches);
+      }
+      mq.addEventListener('change', function (e) { if (!e.matches) document.body.classList.remove('m-detail'); });
+      document.getElementById('backBtn').addEventListener('click', function () {
+        setView('list');
+        try { history.replaceState(null, '', '/library/'); } catch (e) {}
+      });
+
       var c = new URLSearchParams(location.search).get('c');
       syncSeg();
       render(bySlug[c] ? c : data[0].slug, false);
+      if (c && mq.matches) setView('detail');
     })();
   </script>
 </Base>

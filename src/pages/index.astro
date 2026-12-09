@@ -65,6 +65,7 @@ const catCount = cats.length;
 <script is:inline>
   (function () {
     var q = document.getElementById('q');
+    if (matchMedia('(max-width:820px)').matches) { q.placeholder = '搜索组件或 Prompt…'; }
     var chips = document.querySelectorAll('#chips .chip');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
     var empty = document.getElementById('empty');
