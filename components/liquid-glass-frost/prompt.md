@@ -4,6 +4,7 @@ slug: liquid-glass-frost
 category: material
 target: vanilla-html
 deps: []
+a11y: 动效遵循 prefers-reduced-motion；可键盘聚焦；正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 tags: [材质, 玻璃, frost, 磨砂, Divan Raj]
 version: 1.0.0
 ---

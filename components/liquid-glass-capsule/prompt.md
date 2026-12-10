@@ -4,6 +4,7 @@ slug: liquid-glass-capsule
 category: material
 target: vanilla-html
 deps: []
+a11y: 动效遵循 prefers-reduced-motion；可键盘聚焦；正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 variables:
   - { key: text, label: 主文字 }
   - { key: caption, label: 小字 }

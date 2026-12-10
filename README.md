@@ -51,6 +51,7 @@ npm run dev      # 先跑 manifest，再起 Astro 开发服务器
 npm run build    # manifest + 静态构建到 dist/
 npm run preview  # 预览 dist/
 npm run shots    # 用本机 Chrome 截真实缩略图到 public/thumbnails/*.png
+npm run verify   # Playwright 自动验收（路由/变量/iframe/画布/移动端/CWV）
 ```
 
 ## 部署（GitHub Pages）
@@ -98,6 +99,7 @@ npm run shots    # 用本机 Chrome 截真实缩略图到 public/thumbnails/*.pn
 - `target`：目标框架（当前统一 `vanilla-html`）
 - `deps`：依赖（统一 `[]`，强制零依赖）
 - `variables`：运行时可调变量
+- `a11y`：动效遵循 prefers-reduced-motion、可键盘聚焦、正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 - 正文含「完整提示词 + 技术约束 + 验收」——复制出去能稳定复现同款效果
 
 ## 许可 / 素材

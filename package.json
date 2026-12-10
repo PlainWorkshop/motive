@@ -9,7 +9,8 @@
     "dev": "node scripts/build-manifest.mjs && astro dev",
     "build": "node scripts/build-manifest.mjs && astro build",
     "preview": "astro preview",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

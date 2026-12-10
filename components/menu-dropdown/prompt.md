@@ -5,6 +5,7 @@ category: overlay
 category_label: 浮层
 target: vanilla-html
 deps: []
+a11y: 动效遵循 prefers-reduced-motion；可键盘聚焦；正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 variables: []
 tags: [浮层, 下拉菜单]
 version: 1.0.0

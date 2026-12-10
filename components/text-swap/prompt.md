@@ -5,6 +5,7 @@ category: feedback
 category_label: 反馈
 target: vanilla-html
 deps: []
+a11y: 动效遵循 prefers-reduced-motion；可键盘聚焦；正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 variables: []
 tags: [反馈, 文本状态切换]
 version: 1.0.0

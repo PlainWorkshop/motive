@@ -5,5 +5,5 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   output: 'static',
-  build: { assets: '_assets' },
+  build: { assets: '_assets', inlineStylesheets: 'always' },
 });

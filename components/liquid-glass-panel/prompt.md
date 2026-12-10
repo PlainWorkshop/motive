@@ -4,6 +4,7 @@ slug: liquid-glass-panel
 category: material
 target: vanilla-html
 deps: []
+a11y: 动效遵循 prefers-reduced-motion；可键盘聚焦；正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 variables:
   - { key: title, label: 标题 }
   - { key: subtitle, label: 副标题 }

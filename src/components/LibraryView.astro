@@ -14,10 +14,11 @@ for (const m of manifest) {
 }
 const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
 const total = manifest.length;
+const initial = (initialSlug && manifest.find((m) => m.slug === initialSlug)) || manifest[0];
 ---
 <Base title={title} description="Prompt 优先的组件库：左侧分类，右侧实时预览、可复用 Prompt 与源码。">
   <div class="container">
-    <div class="lib" id="lib" data-view="list" data-base={BASE} data-initial={initialSlug}>
+    <div class="lib" id="lib" data-view={initialSlug ? 'detail' : 'list'} data-base={BASE} data-initial={initialSlug}>
       <aside class="lib-sidebar" aria-label="组件导航">
         <div class="lib-mobile-head"><span class="m-title">组件库</span><span class="m-sub">{total} 个组件</span></div>
         <div class="side-search">
@@ -39,14 +40,14 @@ const total = manifest.length;
       <main class="lib-main">
         <div class="mobile-topbar">
           <button class="back-btn" type="button" id="backBtn">← 全部组件</button>
-          <span class="m-current" id="mCurrent"></span>
+          <span class="m-current" id="mCurrent">{initial.name}</span>
         </div>
         <article class="detail" aria-live="polite">
           <div class="detail-head">
-            <div class="detail-cat" id="d-cat"></div>
-            <h1 class="detail-title" id="d-title"></h1>
-            <p class="detail-desc" id="d-desc"></p>
-            <div class="detail-meta" id="d-meta"></div>
+            <div class="detail-cat" id="d-cat">{initial.categoryLabel}</div>
+            <h1 class="detail-title" id="d-title">{initial.name}</h1>
+            <p class="detail-desc" id="d-desc">{initial.description}</p>
+            <div class="detail-meta" id="d-meta"><span class="tag accent">{initial.categoryLabel}</span><span class="tag">v{initial.version}</span><span class="tag">{initial.deps && initial.deps.length ? initial.deps.join(' · ') : '零依赖'}</span></div>
           </div>
 
           <div class="preview">
@@ -61,10 +62,10 @@ const total = manifest.length;
                 <button type="button" data-t="light" class="is-active">浅色</button>
                 <button type="button" data-t="dark">深色</button>
               </div>
-              <a class="btn btn-ghost" id="d-open" href="#" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+              <a class="btn btn-ghost" id="d-open" href={initial.demoUrl} target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
             </div>
             <div class="preview-frame">
-              <iframe id="frame" sandbox="allow-scripts" title="组件实时预览" loading="lazy"></iframe>
+              <iframe id="frame" sandbox="allow-scripts" title="组件实时预览" loading="lazy" src={initial.demoUrl}></iframe>
             </div>
           </div>
 
@@ -76,8 +77,13 @@ const total = manifest.length;
                 <button class="btn" type="button" id="copyPrompt">复制 Prompt</button>
               </div>
             </div>
-            <div class="vars" id="vars" hidden></div>
-            <pre class="code-block prompt" id="promptBlock"></pre>
+            <div class="vars" id="vars" hidden={!(initial.variables && initial.variables.length)}>
+              {(initial.variables || []).map((v) => (
+                <div class="var"><label>{v.label || v.key}</label><input type="text" value={String(v.default ?? '')} /></div>
+              ))}
+              {(initial.variables && initial.variables.length) ? <div class="vars-hint">修改变量会实时同步到预览，复制时也会带上。</div> : null}
+            </div>
+            <pre class="code-block prompt" id="promptBlock">{initial.prompt}</pre>
           </section>
 
           <section class="panel">
@@ -90,11 +96,11 @@ const total = manifest.length;
             <div id="codeWrap" hidden>
               <div class="subblock">
                 <div class="subhead"><span>CSS</span><button class="btn" type="button" data-copy="css">复制</button></div>
-                <pre class="code-block" id="codeCss"></pre>
+                <pre class="code-block" id="codeCss">{initial.css}</pre>
               </div>
               <div class="subblock">
                 <div class="subhead"><span>HTML</span><button class="btn" type="button" data-copy="html">复制</button></div>
-                <pre class="code-block" id="codeHtml"></pre>
+                <pre class="code-block" id="codeHtml">{initial.html}</pre>
               </div>
             </div>
           </section>
@@ -143,6 +149,8 @@ const total = manifest.length;
       frame.addEventListener('load', function () { sendTheme(); sendVars(); });
 
       function $(id) { return document.getElementById(id); }
+      function escHtml(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+      function highlightVars(s) { return escHtml(s).replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, '<span class="pv">{{$1}}</span>'); }
 
       function setUrl(slug, mode) {
         if (!mode) return;
@@ -162,7 +170,7 @@ const total = manifest.length;
           + '<span class="tag">' + (m.deps && m.deps.length ? m.deps.join(' · ') : '零依赖') + '</span>';
         $('d-open').href = m.demoUrl;
         if ($('mCurrent')) $('mCurrent').textContent = m.name;
-        $('promptBlock').textContent = m.prompt;
+        $('promptBlock').innerHTML = highlightVars(m.prompt);
         $('codeCss').textContent = m.css;
         $('codeHtml').textContent = m.html;
 

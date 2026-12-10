@@ -5,6 +5,7 @@ category: layout
 category_label: 布局
 target: vanilla-html
 deps: []
+a11y: 动效遵循 prefers-reduced-motion；可键盘聚焦；正文对比度 ≥ 4.5:1（大字 ≥ 3:1）
 variables: []
 tags: [布局, 卡片尺寸调整]
 version: 1.0.0

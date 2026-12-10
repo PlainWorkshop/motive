@@ -1,0 +1,400 @@
+{
+  "at": "2026-12-10T08:43:35.869Z",
+  "cwv": {
+    "lcp": 176,
+    "cls": 0,
+    "ttfb": 3
+  },
+  "results": [
+    {
+      "name": "home 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "home card count",
+      "ok": true,
+      "detail": "14/14"
+    },
+    {
+      "name": "home LCP < 2500ms",
+      "ok": true,
+      "detail": "{\"lcp\":176,\"cls\":0,\"ttfb\":3}"
+    },
+    {
+      "name": "home CLS < 0.1",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "home mobile no overflow",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "page notification-badge",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title notification-badge",
+      "ok": true,
+      "detail": "通知徽章 · Motive"
+    },
+    {
+      "name": "  vars notification-badge",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe notification-badge",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors notification-badge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page success-check",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title success-check",
+      "ok": true,
+      "detail": "成功勾选 · Motive"
+    },
+    {
+      "name": "  vars success-check",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe success-check",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors success-check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page error-shake",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title error-shake",
+      "ok": true,
+      "detail": "错误抖动 · Motive"
+    },
+    {
+      "name": "  vars error-shake",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe error-shake",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors error-shake",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page icon-swap",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title icon-swap",
+      "ok": true,
+      "detail": "图标切换 · Motive"
+    },
+    {
+      "name": "  vars icon-swap",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe icon-swap",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors icon-swap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page text-swap",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title text-swap",
+      "ok": true,
+      "detail": "文本状态切换 · Motive"
+    },
+    {
+      "name": "  vars text-swap",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe text-swap",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors text-swap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page download-card",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title download-card",
+      "ok": true,
+      "detail": "深色下载卡片 · Motive"
+    },
+    {
+      "name": "  vars download-card",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "  iframe download-card",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors download-card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page card-resize",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title card-resize",
+      "ok": true,
+      "detail": "卡片尺寸调整 · Motive"
+    },
+    {
+      "name": "  vars card-resize",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe card-resize",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors card-resize",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page panel-reveal",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title panel-reveal",
+      "ok": true,
+      "detail": "面板展开 · Motive"
+    },
+    {
+      "name": "  vars panel-reveal",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe panel-reveal",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors panel-reveal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page modal-open-close",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title modal-open-close",
+      "ok": true,
+      "detail": "模态框开关 · Motive"
+    },
+    {
+      "name": "  vars modal-open-close",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe modal-open-close",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors modal-open-close",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page menu-dropdown",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title menu-dropdown",
+      "ok": true,
+      "detail": "下拉菜单 · Motive"
+    },
+    {
+      "name": "  vars menu-dropdown",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe menu-dropdown",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors menu-dropdown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page liquid-glass-panel",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title liquid-glass-panel",
+      "ok": true,
+      "detail": "液态玻璃面板 · Motive"
+    },
+    {
+      "name": "  vars liquid-glass-panel",
+      "ok": true,
+      "detail": "4/4"
+    },
+    {
+      "name": "  iframe liquid-glass-panel",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors liquid-glass-panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page liquid-glass-capsule",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title liquid-glass-capsule",
+      "ok": true,
+      "detail": "液态玻璃折射胶囊 · Motive"
+    },
+    {
+      "name": "  vars liquid-glass-capsule",
+      "ok": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "  iframe liquid-glass-capsule",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors liquid-glass-capsule",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page liquid-glass-frost",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title liquid-glass-frost",
+      "ok": true,
+      "detail": "液态玻璃 · 霜幕 · Motive"
+    },
+    {
+      "name": "  vars liquid-glass-frost",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe liquid-glass-frost",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  canvas liquid-glass-frost",
+      "ok": true,
+      "detail": "{\"tile\":[198,198],\"min\":60,\"max\":255}"
+    },
+    {
+      "name": "  no page errors liquid-glass-frost",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page liquid-glass-crystal",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title liquid-glass-crystal",
+      "ok": true,
+      "detail": "液态玻璃 · 清晶 · Motive"
+    },
+    {
+      "name": "  vars liquid-glass-crystal",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe liquid-glass-crystal",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  canvas liquid-glass-crystal",
+      "ok": true,
+      "detail": "{\"tile\":[198,198],\"min\":12,\"max\":255}"
+    },
+    {
+      "name": "  no page errors liquid-glass-crystal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "component mobile no overflow",
+      "ok": true,
+      "detail": "overflow=-15px"
+    }
+  ]
+}
