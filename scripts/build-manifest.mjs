@@ -40,6 +40,9 @@ for (const dir of dirs) {
   const prompt = read('prompt.md');
   const css = read('code/styles.css');
   const html = read('code/markup.html');
+  const readOpt = (p) => { const f = path.join(base, p); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; };
+  const vreact = readOpt('code/react.jsx');
+  const vvue = readOpt('code/vue.vue');
   const demoExists = fs.existsSync(path.join(base, 'demo', 'index.html'));
   if (!demoExists) errors.push(`${dir}: missing demo/index.html`);
   const thumbPng = fs.existsSync(path.join(PUBLIC, 'thumbnails', `${dir}.png`));
@@ -74,6 +77,7 @@ for (const dir of dirs) {
     promptCopy,
     css,
     html,
+    variants: { react: vreact, vue: vvue },
     thumbnail: thumbPng ? `${BASE}/thumbnails/${dir}.png` : (thumbSvg ? `${BASE}/thumbnails/${dir}.svg` : ''),
     demoUrl: `${BASE}/components/${dir}/index.html`,
   });

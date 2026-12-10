@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T08:43:35.869Z",
+  "at": "2026-12-10T10:02:24.273Z",
   "cwv": {
-    "lcp": 176,
+    "lcp": 272,
     "cls": 0,
-    "ttfb": 3
+    "ttfb": 9
   },
   "results": [
     {
@@ -19,7 +19,7 @@
     {
       "name": "home LCP < 2500ms",
       "ok": true,
-      "detail": "{\"lcp\":176,\"cls\":0,\"ttfb\":3}"
+      "detail": "{\"lcp\":272,\"cls\":0,\"ttfb\":9}"
     },
     {
       "name": "home CLS < 0.1",
@@ -247,6 +247,16 @@
       "detail": "0/0"
     },
     {
+      "name": "  react modal-open-close",
+      "ok": true,
+      "detail": "len=536 visible=true"
+    },
+    {
+      "name": "  vue modal-open-close",
+      "ok": true,
+      "detail": "len=452 visible=true"
+    },
+    {
       "name": "  iframe modal-open-close",
       "ok": true,
       "detail": "1"
@@ -270,6 +280,16 @@
       "name": "  vars menu-dropdown",
       "ok": true,
       "detail": "0/0"
+    },
+    {
+      "name": "  react menu-dropdown",
+      "ok": true,
+      "detail": "len=622 visible=true"
+    },
+    {
+      "name": "  vue menu-dropdown",
+      "ok": true,
+      "detail": "len=532 visible=true"
     },
     {
       "name": "  iframe menu-dropdown",
@@ -297,6 +317,16 @@
       "detail": "4/4"
     },
     {
+      "name": "  react liquid-glass-panel",
+      "ok": true,
+      "detail": "len=790 visible=true"
+    },
+    {
+      "name": "  vue liquid-glass-panel",
+      "ok": true,
+      "detail": "len=708 visible=true"
+    },
+    {
       "name": "  iframe liquid-glass-panel",
       "ok": true,
       "detail": "1"
@@ -322,6 +352,16 @@
       "detail": "6/6"
     },
     {
+      "name": "  react liquid-glass-capsule",
+      "ok": true,
+      "detail": "len=839 visible=true"
+    },
+    {
+      "name": "  vue liquid-glass-capsule",
+      "ok": true,
+      "detail": "len=697 visible=true"
+    },
+    {
       "name": "  iframe liquid-glass-capsule",
       "ok": true,
       "detail": "1"
@@ -345,6 +385,16 @@
       "name": "  vars liquid-glass-frost",
       "ok": true,
       "detail": "0/0"
+    },
+    {
+      "name": "  react liquid-glass-frost",
+      "ok": true,
+      "detail": "len=826 visible=true"
+    },
+    {
+      "name": "  vue liquid-glass-frost",
+      "ok": true,
+      "detail": "len=698 visible=true"
     },
     {
       "name": "  iframe liquid-glass-frost",
@@ -375,6 +425,16 @@
       "name": "  vars liquid-glass-crystal",
       "ok": true,
       "detail": "0/0"
+    },
+    {
+      "name": "  react liquid-glass-crystal",
+      "ok": true,
+      "detail": "len=821 visible=true"
+    },
+    {
+      "name": "  vue liquid-glass-crystal",
+      "ok": true,
+      "detail": "len=691 visible=true"
     },
     {
       "name": "  iframe liquid-glass-crystal",

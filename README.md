@@ -63,6 +63,14 @@ npm run verify   # Playwright 自动验收（路由/变量/iframe/画布/移动�
 - 仓库 Settings → Pages 的 Source 须为 **GitHub Actions**。
 - 修改站点路径只改 `site.config.mjs` 里的 `BASE` / `SITE`。
 
+## 框架变体（React / Vue）
+
+`components/<slug>/code/react.jsx` 与 `code/vue.vue` 存在时，详情页源码区会多出「React / Vue」两个可复制块（现有 6 个：4 个液态玻璃 + 模态框 + 下拉菜单）。液态玻璃变体通过 `window.initCapsule` / `window.initGlassTile` 挂载对应 `demo/*.js` 引擎；把引擎与 `styles.css` 一起复制即可。
+
+## Prompt A/B
+
+见 `docs/ab/README.md`：同一个 Prompt 跑 Codex 与 Claude 的产出与评分（当前样本：liquid-glass-panel）。
+
 ## 变量（可选，Prompt 联动）
 
 在 `meta.json` 里声明 `variables`，详情页会出现变量输入区，改值**实时同步到 iframe 预览**，并在复制时替换 Prompt 中的 `{{key}}` 占位符：

@@ -102,6 +102,14 @@ const initial = (initialSlug && manifest.find((m) => m.slug === initialSlug)) ||
                 <div class="subhead"><span>HTML</span><button class="btn" type="button" data-copy="html">复制</button></div>
                 <pre class="code-block" id="codeHtml">{initial.html}</pre>
               </div>
+              <div class="subblock" id="varReactWrap" hidden={!initial.variants || !initial.variants.react}>
+                <div class="subhead"><span>React</span><button class="btn" type="button" data-copy="react">复制</button></div>
+                <pre class="code-block" id="codeReact">{initial.variants ? initial.variants.react : ''}</pre>
+              </div>
+              <div class="subblock" id="varVueWrap" hidden={!initial.variants || !initial.variants.vue}>
+                <div class="subhead"><span>Vue</span><button class="btn" type="button" data-copy="vue">复制</button></div>
+                <pre class="code-block" id="codeVue">{initial.variants ? initial.variants.vue : ''}</pre>
+              </div>
             </div>
           </section>
         </article>
@@ -173,6 +181,10 @@ const initial = (initialSlug && manifest.find((m) => m.slug === initialSlug)) ||
         $('promptBlock').innerHTML = highlightVars(m.prompt);
         $('codeCss').textContent = m.css;
         $('codeHtml').textContent = m.html;
+        var vr = (m.variants && m.variants.react) || '';
+        var vv = (m.variants && m.variants.vue) || '';
+        $('codeReact').textContent = vr; $('varReactWrap').hidden = !vr;
+        $('codeVue').textContent = vv; $('varVueWrap').hidden = !vv;
 
         var vbox = $('vars'); vbox.innerHTML = ''; varValues = {};
         if (m.variables && m.variables.length) {
@@ -288,7 +300,9 @@ const initial = (initialSlug && manifest.find((m) => m.slug === initialSlug)) ||
       });
       Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
         b.addEventListener('click', function () {
-          copy(b.dataset.copy === 'css' ? current.css : current.html, b);
+          var kind = b.dataset.copy;
+          var text = kind === 'css' ? current.css : kind === 'html' ? current.html : kind === 'react' ? ((current.variants && current.variants.react) || '') : ((current.variants && current.variants.vue) || '');
+          copy(text, b);
         });
       });
       $('toggleCode').addEventListener('click', function () {

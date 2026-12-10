@@ -10,10 +10,11 @@
   </div>
 </div>
 <script>
-(function () {
-  var stage = document.querySelector('.lg-stage');
-  var scene = document.getElementById('scene');
-  var lens = document.getElementById('lens');
+function initCapsule(stage) {
+  if (!stage || stage.dataset.capInit) return;
+  stage.dataset.capInit = '1';
+  var scene = stage.querySelector('.lg-scene-canvas');
+  var lens = stage.querySelector('.lg-lens');
   var params = { refraction: 70, depth: 80, light: 45, frost: 6, dispersion: 0, splay: 0 };
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var visible = true;
@@ -148,5 +149,7 @@
   if (io) { io.observe(stage); } else { visible = true; }
   addEventListener('resize', schedule);
   requestAnimationFrame(function(){ setTimeout(render, 40); });
-})();
+}
+window.initCapsule = initCapsule;
+(function () { function boot() { document.querySelectorAll('.lg-stage').forEach(function (s) { initCapsule(s); }); } if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot); })();
 </script>

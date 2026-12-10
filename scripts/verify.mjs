@@ -86,6 +86,15 @@ for (const c of comps) {
   const vars = await page.evaluate(() => document.querySelectorAll('#vars input').length);
   const expected = (c.meta.variables || []).length;
   record(`  vars ${c.slug}`, vars === expected, `${vars}/${expected}`);
+  const hasR = fs.existsSync(path.join(ROOT, 'components', c.slug, 'code', 'react.jsx'));
+  if (hasR) {
+    const rlen = await page.evaluate(() => (document.getElementById('codeReact') || {}).textContent.trim().length);
+    const rvis = await page.evaluate(() => !document.getElementById('varReactWrap').hidden);
+    record(`  react ${c.slug}`, rlen > 50 && rvis, `len=${rlen} visible=${rvis}`);
+    const vlen = await page.evaluate(() => (document.getElementById('codeVue') || {}).textContent.trim().length);
+    const vvis = await page.evaluate(() => !document.getElementById('varVueWrap').hidden);
+    record(`  vue ${c.slug}`, vlen > 50 && vvis, `len=${vlen} visible=${vvis}`);
+  }
   const frames = page.frames().filter((f) => f !== page.mainFrame());
   record(`  iframe ${c.slug}`, frames.length === 1, String(frames.length));
   await page.waitForTimeout(400);

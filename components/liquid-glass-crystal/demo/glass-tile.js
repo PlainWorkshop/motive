@@ -1,5 +1,6 @@
-(function () {
-  var stage = document.querySelector('.gt-stage');
+function initGlassTile(stage) {
+  if (!stage || stage.dataset.glInit) return;
+  stage.dataset.glInit = '1';
   var scene = document.getElementById('scene');
   var tile = document.getElementById('tile');
   var look = stage.getAttribute('data-look') || 'frost';
@@ -176,4 +177,6 @@
   addEventListener('message', function (e) { var d = e.data || {}; if (d.type === 'pcl:theme') { /* fixed look */ } });
   try { parent.postMessage({ type: 'pcl:ready' }, '*'); } catch (e) {}
   requestAnimationFrame(function () { setTimeout(render, 50); });
-})();
+}
+window.initGlassTile = initGlassTile;
+(function () { function boot() { document.querySelectorAll('.gt-stage').forEach(function (s) { initGlassTile(s); }); } if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot); })();
