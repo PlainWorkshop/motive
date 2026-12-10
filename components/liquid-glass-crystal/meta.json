@@ -1,0 +1,13 @@
+{
+  "slug": "liquid-glass-crystal",
+  "name": "液态玻璃 · 清晶",
+  "description": "Clear Crystal：中间通透、边缘透镜折射并镜像回卷，无色散",
+  "category": "material",
+  "categoryLabel": "材质",
+  "categoryOrder": 4,
+  "order": 4,
+  "tags": ["材质", "玻璃", "crystal", "折射", "Divan Raj"],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

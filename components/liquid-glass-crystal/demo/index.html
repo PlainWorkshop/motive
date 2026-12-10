@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crystal · 预览</title>
+<link rel="stylesheet" href="./styles.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#05070c;height:100%;display:flex;flex-direction:column;font-family:-apple-system,system-ui,"PingFang SC",sans-serif}
+  .stage{{flex:1;min-height:0;display:flex;padding:0}}
+  .stage .gt-stage{{flex:1;min-height:0;border-radius:0}}
+  .bar{display:flex;align-items:center;justify-content:center;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08);background:#0c0c0c}
+  .bar .hint{font-size:12px;color:#8b93a6}
+</style>
+</head>
+<body>
+<main class="stage">
+<section class="gt-stage" data-look="crystal">
+  <canvas class="gt-canvas" id="scene"></canvas>
+  <canvas class="gt-tile" id="tile"></canvas>
+  <nav class="gt-nav"><span class="word">KLAR</span><span class="links"><span>Glassware</span><span>Atelier</span><span>Stockists</span></span><span class="btn">Shop</span></nav>
+  <div class="gt-captions"><span>Hand-cut in Bohemia</span><span>From €140</span></div>
+</section>
+</main>
+<footer class="bar"><span class="hint">Clear Crystal · 中间 62% 通透 · 边缘 19% 挤压 + 外 8% 镜像 · 无色散</span></footer>
+<script src="./glass-tile.js"></script>
+</body>
+</html>

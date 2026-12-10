@@ -1,0 +1,13 @@
+{
+  "slug": "liquid-glass-frost",
+  "name": "液态玻璃 · 霜幕",
+  "description": "Frost Veil：均匀磨砂 + 自适应白纱，无折射，背景字与纹理被雾化",
+  "category": "material",
+  "categoryLabel": "材质",
+  "categoryOrder": 4,
+  "order": 3,
+  "tags": ["材质", "玻璃", "frost", "磨砂", "Divan Raj"],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}
