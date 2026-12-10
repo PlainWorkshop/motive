@@ -1,0 +1,21 @@
+{
+  "slug": "liquid-glass-capsule",
+  "name": "液态玻璃折射胶囊",
+  "description": "胶囊玻璃 · 真实边缘折射 · 单向受光（Canvas 逐像素折射，不靠模糊）",
+  "category": "material",
+  "categoryLabel": "材质",
+  "categoryOrder": 4,
+  "order": 2,
+  "tags": ["材质", "玻璃", "liquid glass", "折射", "canvas"],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0",
+  "variables": [
+    { "key": "text", "label": "主文字", "default": "Liquid Glass" },
+    { "key": "caption", "label": "小字", "default": "Refraction · Depth · No Blur" },
+    { "key": "refraction", "label": "折射强度", "default": "70" },
+    { "key": "depth", "label": "厚度 Depth", "default": "80" },
+    { "key": "light", "label": "光强", "default": "45" },
+    { "key": "frost", "label": "磨砂 Frost", "default": "6" }
+  ]
+}
