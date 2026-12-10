@@ -1,0 +1,19 @@
+{
+  "slug": "liquid-glass-panel",
+  "name": "液态玻璃面板",
+  "description": "彩色背景上的玻璃盒子：背景模糊 + 镜面边缘光 + 分层阴影",
+  "category": "material",
+  "categoryLabel": "材质",
+  "categoryOrder": 4,
+  "order": 1,
+  "tags": ["材质", "玻璃", "liquid glass", "面板"],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0",
+  "variables": [
+    { "key": "title", "label": "标题", "default": "液态玻璃" },
+    { "key": "subtitle", "label": "副标题", "default": "Backdrop blur · 边缘高光 · 分层阴影" },
+    { "key": "--lg-blur", "label": "模糊半径", "default": "18px" },
+    { "key": "--lg-radius", "label": "圆角", "default": "28px" }
+  ]
+}

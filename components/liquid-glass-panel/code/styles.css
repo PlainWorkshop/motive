@@ -1,0 +1,88 @@
+/* ===== Liquid Glass Panel ===== */
+.glass-scene{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:380px;display:grid;place-items:center;padding:44px 28px;
+  border-radius:20px;
+  /* 彩色背景：玻璃必须有东西可“透”，否则会变成灰磨砂 */
+  background:
+    radial-gradient(45% 60% at 18% 22%,#8b7bff, transparent 60%),
+    radial-gradient(50% 62% at 86% 14%,#4fb0ff, transparent 60%),
+    radial-gradient(60% 70% at 78% 92%,#ff8fc7, transparent 62%),
+    radial-gradient(52% 62% at 12% 88%,#4fe3c6, transparent 62%),
+    #6a5bf0;
+}
+html[data-theme="dark"] .glass-scene{
+  background:
+    radial-gradient(45% 60% at 18% 22%,#5b46e8, transparent 60%),
+    radial-gradient(50% 62% at 86% 14%,#1f6bff, transparent 60%),
+    radial-gradient(60% 70% at 78% 92%,#c026d3, transparent 62%),
+    radial-gradient(52% 62% at 12% 88%,#0ea5a5, transparent 62%),
+    #0a0f1f;
+}
+.glass-orb{position:absolute;border-radius:50%;filter:blur(26px);opacity:.75;pointer-events:none;z-index:0}
+.glass-orb--a{width:220px;height:220px;left:6%;top:12%;background:radial-gradient(circle,#ffffff,#9f8cff 70%);opacity:.35}
+.glass-orb--b{width:260px;height:260px;right:4%;bottom:6%;background:radial-gradient(circle,#bff3ff,#5ab0ff 70%);opacity:.4}
+.glass-word{position:absolute;z-index:0;font:900 clamp(90px,20vw,180px)/1 -apple-system,system-ui,sans-serif;
+  letter-spacing:.02em;color:rgba(255,255,255,.16);pointer-events:none;user-select:none}
+
+.glass-panel{
+  position:relative;z-index:2;width:min(520px,100%);
+  padding:28px 30px;border-radius:var(--lg-radius,28px);color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
+  -webkit-backdrop-filter:blur(var(--lg-blur,18px)) saturate(180%) brightness(1.06);
+  backdrop-filter:blur(var(--lg-blur,18px)) saturate(180%) brightness(1.06);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    0 2px 6px rgba(0,0,0,.18),
+    0 18px 40px -18px rgba(0,0,0,.50),
+    0 44px 90px -34px rgba(0,0,0,.60),
+    inset 0 1px 0 rgba(255,255,255,.70),
+    inset 0 0 0 .5px rgba(255,255,255,.35);
+  transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1);
+}
+.glass-panel::before{ /* 镜面边缘光：左上强、右下弱 */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.55),transparent 55%),
+    radial-gradient(120% 90% at 88% 100%,rgba(255,255,255,.20),transparent 55%);
+  mix-blend-mode:screen;opacity:.9;
+}
+.glass-panel::after{ /* 内缩 1.5px 再一道亮边，做出玻璃厚度 */
+  content:"";position:absolute;inset:1.5px;border-radius:inherit;pointer-events:none;z-index:1;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55);
+}
+.glass-panel > *{position:relative;z-index:2}
+.glass-panel:hover{transform:translateY(-4px);box-shadow:
+    0 2px 8px rgba(0,0,0,.2),
+    0 26px 56px -20px rgba(0,0,0,.55),
+    0 60px 110px -40px rgba(0,0,0,.65),
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 0 0 .5px rgba(255,255,255,.4)}
+
+.gl-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:12px;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.gl-title{font-size:30px;font-weight:800;letter-spacing:-.4px;line-height:1.15;
+  text-shadow:0 1px 3px rgba(0,0,0,.28)}
+.gl-sub{margin-top:8px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.88);
+  text-shadow:0 1px 3px rgba(0,0,0,.22);max-width:42ch}
+.gl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.gl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:9px 16px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:650;
+  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.20);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.18);
+  transition:transform .15s ease,background .15s ease}
+.gl-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+.gl-btn:active{transform:scale(.98)}
+.gl-btn--primary{background:rgba(255,255,255,.94);color:#1b1f2a;border-color:transparent;
+  box-shadow:0 8px 22px -10px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+.gl-btn--primary:hover{background:#fff}
+@media(prefers-reduced-motion:reduce){
+  .glass-panel,.gl-btn{transition:none}
+  .glass-panel:hover{transform:none}
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))){
+  .glass-panel{background:rgba(60,64,86,.72)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .glass-panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(52,56,78,.9)}
+}

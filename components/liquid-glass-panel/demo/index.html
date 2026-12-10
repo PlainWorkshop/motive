@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>液态玻璃面板 · 预览</title>
+<link rel="stylesheet" href="./styles.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#0b0d11;height:100%;display:flex;flex-direction:column;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+  .stage{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:0}
+  .stage .glass-scene{width:100%;min-height:100%;border-radius:0;flex:1}
+  .bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;
+    border-top:1px solid rgba(255,255,255,.08);background:#0c0c0c}
+  .bar .hint{font-size:12px;color:#8b93a6}
+</style>
+</head>
+<body>
+<main class="stage">
+<div class="glass-scene">
+  <span class="glass-orb glass-orb--a"></span>
+  <span class="glass-orb glass-orb--b"></span>
+  <span class="glass-word">GLASS</span>
+
+  <section class="glass-panel" data-vars-root>
+    <span class="gl-eyebrow">Liquid Glass</span>
+    <h2 class="gl-title" data-bind="title">液态玻璃</h2>
+    <p class="gl-sub" data-bind="subtitle">Backdrop blur · 边缘高光 · 分层阴影</p>
+    <div class="gl-actions">
+      <button class="gl-btn gl-btn--primary" type="button">主要操作</button>
+      <button class="gl-btn" type="button">次要</button>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="bar"><span class="hint">彩色背景 · 背景模糊 · 镜面边缘 · 分层阴影</span></footer>
+<script>
+(function () {
+  addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'pcl:theme') {
+      document.documentElement.setAttribute('data-theme', d.value === 'dark' ? 'dark' : 'light');
+    }
+    if (d.type === 'pcl:vars' && d.values) {
+      var root = document.querySelector('[data-vars-root]') || document.documentElement;
+      for (var k in d.values) {
+        var v = d.values[k];
+        if (k.indexOf('--') === 0) { root.style.setProperty(k, v); }
+        else {
+          var els = document.querySelectorAll('[data-bind="' + k + '"]');
+          for (var i = 0; i < els.length; i++) els[i].textContent = v;
+        }
+      }
+    }
+  });
+  try { parent.postMessage({ type: 'pcl:ready' }, '*'); } catch (e) {}
+})();
+</script>
+</body>
+</html>
