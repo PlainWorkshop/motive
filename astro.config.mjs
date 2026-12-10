@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
+import { BASE, SITE } from './site.config.mjs';
 
 export default defineConfig({
-  site: 'https://example.local',
+  site: SITE,
+  base: BASE,
   output: 'static',
   build: { assets: '_assets' },
 });

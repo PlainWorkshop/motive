@@ -1,0 +1,10 @@
+---
+import LibraryView from '../../components/LibraryView.astro';
+import manifest from '../../data/manifest.json';
+
+export function getStaticPaths() {
+  return manifest.map((m) => ({ params: { slug: m.slug }, props: { title: `${m.name} · Motive` } }));
+}
+const { title } = Astro.props;
+---
+<LibraryView initialSlug={Astro.params.slug} title={title} />

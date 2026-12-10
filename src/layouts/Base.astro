@@ -4,8 +4,10 @@ const {
   title = 'Motive · 提示词驱动的组件库',
   description = '一个 Prompt 优先的个人组件库：每个组件都附带可直接复用的 Prompt，纯前端、零依赖。',
 } = Astro.props;
+const _base = import.meta.env.BASE_URL;
+const BASE = _base.endsWith('/') ? _base : _base + '/';
 const path = Astro.url.pathname;
-const isLib = path.startsWith('/library');
+const isLib = path.indexOf('/library') >= 0;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -31,7 +33,7 @@ const year = new Date().getFullYear();
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Motive 首页">
+      <a class="brand" href={BASE} aria-label="Motive 首页">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="3" y="3" width="16" height="16" rx="5" fill="var(--c-accent)"/>
           <rect x="13" y="13" width="16" height="16" rx="5" fill="var(--c-accent-2)" opacity="0.72"/>
@@ -40,8 +42,8 @@ const year = new Date().getFullYear();
         <span class="brand-name"><b>Motive</b></span>
       </a>
       <nav class="nav" aria-label="主导航">
-        <a href="/" aria-current={!isLib ? 'page' : undefined}>首页</a>
-        <a href="/library/" aria-current={isLib ? 'page' : undefined}>组件库</a>
+        <a href={BASE} aria-current={!isLib ? 'page' : undefined}>首页</a>
+        <a href={`${BASE}library/`} aria-current={isLib ? 'page' : undefined}>组件库</a>
       </nav>
       <div class="header-spacer"></div>
       <div class="header-actions">

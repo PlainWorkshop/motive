@@ -13,8 +13,9 @@
 ## 页面
 
 - `/` 首页：Hero + 搜索 + 分类筛选 + 精选组件网格（静态缩略图，无 live iframe）
-- `/library/?c=<slug>` 组件库：左侧分类侧栏（可搜索）+ 右侧详情
-  - 实时预览（1 个 iframe，可切浅色 / 深色，跟随站点主题）
+- `/library/` 组件库：左侧分类侧栏（可搜索名称/描述/**Prompt 正文**）+ 右侧详情
+  - `/library/<slug>/` 每个组件的独立可分享 URL（构建时静态生成，SEO 友好；旧 `?c=<slug>` 仍兼容并自动改写为干净路径）
+  - 实时预览（1 个 iframe，可切浅色 / 深色、**自适应 / 768 / 390 宽度**，跟随站点主题）
   - **Prompt**（主）：完整规范，一键复制
   - 源码（次）：CSS / HTML，默认折叠
 
@@ -50,6 +51,15 @@ npm run build    # manifest + 静态构建到 dist/
 npm run preview  # 预览 dist/
 npm run shots    # 用本机 Chrome 截真实缩略图到 public/thumbnails/*.png
 ```
+
+## 部署（GitHub Pages）
+
+线上：**https://plainworkshop.github.io/motive/**
+
+- Astro `base: '/motive'`（见 `site.config.mjs`），所有内部链接与资源都带该前缀。
+- `.github/workflows/deploy.yml`：推送到 `main` 自动 `npm ci → npm run build → deploy-pages`。
+- 仓库 Settings → Pages 的 Source 须为 **GitHub Actions**。
+- 修改站点路径只改 `site.config.mjs` 里的 `BASE` / `SITE`。
 
 ## 变量（可选，Prompt 联动）
 

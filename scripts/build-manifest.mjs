@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { BASE } from '../site.config.mjs';
 
 const ROOT = path.resolve(process.cwd());
 const COMP = path.join(ROOT, 'components');
@@ -73,8 +74,8 @@ for (const dir of dirs) {
     promptCopy,
     css,
     html,
-    thumbnail: thumbPng ? `/thumbnails/${dir}.png` : (thumbSvg ? `/thumbnails/${dir}.svg` : ''),
-    demoUrl: `/components/${dir}/index.html`,
+    thumbnail: thumbPng ? `${BASE}/thumbnails/${dir}.png` : (thumbSvg ? `${BASE}/thumbnails/${dir}.svg` : ''),
+    demoUrl: `${BASE}/components/${dir}/index.html`,
   });
 }
 

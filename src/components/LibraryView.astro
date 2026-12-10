@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import manifest from '../data/manifest.json';
 
+const { initialSlug = '', title = '组件库 · Motive' } = Astro.props;
+const _base = import.meta.env.BASE_URL;
+const BASE = _base.endsWith('/') ? _base : _base + '/';
+
 const groups = [];
 for (const m of manifest) {
   let g = groups.find((x) => x.label === m.categoryLabel);
@@ -11,14 +15,14 @@ for (const m of manifest) {
 const safe = JSON.stringify(manifest).replace(/</g, '\\u003c');
 const total = manifest.length;
 ---
-<Base title="组件库 · Motive" description="Prompt 优先的组件库：左侧分类，右侧实时预览、可复用 Prompt 与源码。">
+<Base title={title} description="Prompt 优先的组件库：左侧分类，右侧实时预览、可复用 Prompt 与源码。">
   <div class="container">
-    <div class="lib" id="lib" data-view="list">
+    <div class="lib" id="lib" data-view="list" data-base={BASE} data-initial={initialSlug}>
       <aside class="lib-sidebar" aria-label="组件导航">
         <div class="lib-mobile-head"><span class="m-title">组件库</span><span class="m-sub">{total} 个组件</span></div>
         <div class="side-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <input id="sideSearch" type="search" placeholder="搜索组件…" autocomplete="off" aria-label="搜索组件" />
+          <input id="sideSearch" type="search" placeholder="搜索组件或 Prompt…" autocomplete="off" aria-label="搜索组件" />
         </div>
         {groups.map((g) => (
           <div class="side-group" data-group>
@@ -48,6 +52,11 @@ const total = manifest.length;
           <div class="preview">
             <div class="preview-toolbar">
               <span class="label">实时预览</span>
+              <div class="seg" id="segW" role="group" aria-label="预览宽度">
+                <button type="button" data-w="full" class="is-active" title="自适应宽度">自适应</button>
+                <button type="button" data-w="768" title="平板宽度">768</button>
+                <button type="button" data-w="390" title="手机宽度">390</button>
+              </div>
               <div class="seg" id="seg" role="group" aria-label="预览主题">
                 <button type="button" data-t="light" class="is-active">浅色</button>
                 <button type="button" data-t="dark">深色</button>
@@ -99,11 +108,16 @@ const total = manifest.length;
     (function () {
       var data;
       try { data = JSON.parse(document.getElementById('manifest').textContent); } catch (e) { return; }
+      var lib = document.getElementById('lib');
+      var BASE = lib.dataset.base || '/';
+      var initialSlug = lib.dataset.initial || '';
+      var mq = window.matchMedia('(max-width:820px)');
       var bySlug = {};
       data.forEach(function (d) { bySlug[d.slug] = d; });
       var frame = document.getElementById('frame');
       var current = null;
       var varValues = {};
+      var promptMap = {};
       var previewTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       function syncSeg() {
         Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) {
@@ -130,7 +144,13 @@ const total = manifest.length;
 
       function $(id) { return document.getElementById(id); }
 
-      function render(slug, updateUrl) {
+      function setUrl(slug, mode) {
+        if (!mode) return;
+        var url = BASE + 'library/' + slug + '/';
+        try { (mode === 'push' ? history.pushState : history.replaceState)(null, '', url); } catch (e) {}
+      }
+
+      function render(slug, mode) {
         var m = bySlug[slug] || data[0];
         if (!m) return;
         current = m;
@@ -168,28 +188,39 @@ const total = manifest.length;
           b.classList.toggle('is-active', b.dataset.slug === m.slug);
         });
         document.title = m.name + ' · Motive';
-        if (updateUrl !== false) {
-          try { history.replaceState(null, '', '?c=' + encodeURIComponent(m.slug)); } catch (e) {}
-        }
+        setUrl(m.slug, mode);
       }
 
       Array.prototype.forEach.call(document.querySelectorAll('.side-item'), function (b) {
-        b.addEventListener('click', function () { render(b.dataset.slug); if (mq.matches) setView('detail'); });
+        b.addEventListener('click', function () { render(b.dataset.slug, 'push'); if (mq.matches) setView('detail'); });
       });
 
       var si = document.getElementById('sideSearch');
-      si.addEventListener('input', function () {
+      var indexPromise = null;
+      function loadIndex() {
+        if (!indexPromise) {
+          indexPromise = fetch(BASE + 'search-index.json').then(function (r) { return r.json(); }).then(function (arr) {
+            arr.forEach(function (x) { promptMap[x.slug] = (x.text || '').toLowerCase(); });
+            return promptMap;
+          }).catch(function () { return {}; });
+        }
+        return indexPromise;
+      }
+      function filterSide() {
         var q = (si.value || '').trim().toLowerCase();
         Array.prototype.forEach.call(document.querySelectorAll('.side-group'), function (g) {
           var any = false;
           Array.prototype.forEach.call(g.querySelectorAll('.side-item'), function (b) {
-            var hit = !q || (b.dataset.search || '').toLowerCase().indexOf(q) >= 0 || b.textContent.toLowerCase().indexOf(q) >= 0;
+            var hay = ((b.dataset.search || '') + ' ' + (promptMap[b.dataset.slug] || '') + ' ' + b.textContent).toLowerCase();
+            var hit = !q || hay.indexOf(q) >= 0;
             b.style.display = hit ? '' : 'none';
             if (hit) any = true;
           });
           g.style.display = any ? '' : 'none';
         });
-      });
+      }
+      si.addEventListener('input', filterSide);
+      loadIndex().then(function () { if (si.value) filterSide(); });
 
       Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (b) {
         b.addEventListener('click', function () {
@@ -198,6 +229,15 @@ const total = manifest.length;
             x.classList.toggle('is-active', x === b);
           });
           sendTheme();
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('#segW button'), function (b) {
+        b.addEventListener('click', function () {
+          Array.prototype.forEach.call(document.querySelectorAll('#segW button'), function (x) {
+            x.classList.toggle('is-active', x === b);
+          });
+          frame.style.maxWidth = b.dataset.w === 'full' ? '100%' : b.dataset.w + 'px';
         });
       });
 
@@ -249,8 +289,6 @@ const total = manifest.length;
         this.textContent = w.hidden ? '展开 / 收起' : '收起';
       });
 
-      var lib = document.getElementById('lib');
-      var mq = window.matchMedia('(max-width:820px)');
       function setView(v) {
         lib.dataset.view = v;
         document.body.classList.toggle('m-detail', v === 'detail' && mq.matches);
@@ -258,13 +296,24 @@ const total = manifest.length;
       mq.addEventListener('change', function (e) { if (!e.matches) document.body.classList.remove('m-detail'); });
       document.getElementById('backBtn').addEventListener('click', function () {
         setView('list');
-        try { history.replaceState(null, '', '/library/'); } catch (e) {}
+        try { history.replaceState(null, '', BASE + 'library/'); } catch (e) {}
+      });
+      window.addEventListener('popstate', function () {
+        var rest = location.pathname.slice(BASE.length);
+        var parts = rest.split('/').filter(Boolean);
+        var slug = parts[0] === 'library' ? parts[1] : '';
+        if (slug && bySlug[slug]) { render(slug, false); if (mq.matches) setView('detail'); }
+        else { setView('list'); }
       });
 
-      var c = new URLSearchParams(location.search).get('c');
+      var c = initialSlug || new URLSearchParams(location.search).get('c');
       syncSeg();
-      render(bySlug[c] ? c : data[0].slug, false);
-      if (c && mq.matches) setView('detail');
+      if (c && bySlug[c]) {
+        render(c, 'replace');
+        if (mq.matches) setView('detail');
+      } else {
+        render(data[0].slug, false);
+      }
     })();
   </script>
 </Base>
