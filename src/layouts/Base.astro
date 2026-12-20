@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import build from '../data/build.json';
 const {
   title = 'Motive · 提示词驱动的组件库',
   description = '一个 Prompt 优先的个人组件库：每个组件都附带可直接复用的 Prompt，纯前端、零依赖。',
@@ -9,9 +10,10 @@ const BASE = _base.endsWith('/') ? _base : _base + '/';
 const path = Astro.url.pathname;
 const isLib = path.indexOf('/library') >= 0;
 const year = new Date().getFullYear();
+const BUILD_ID = build.id;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-build={BUILD_ID} data-base={BASE}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,6 +83,27 @@ const year = new Date().getFullYear();
       try { localStorage.setItem('pcl-theme', next); } catch (e) {}
       window.dispatchEvent(new CustomEvent('pcl:themechange', { detail: next }));
     });
+  </script>
+
+  <!-- 版本检查：手机端刷新后若页面仍是旧 HTML，自动重载到新版本（每个新版本最多重载一次，避免循环） -->
+  <script is:inline>
+    (function () {
+      var html = document.documentElement;
+      var cur = html.getAttribute('data-build') || '';
+      var base = html.getAttribute('data-base') || '/';
+      if (!cur || !window.fetch) return;
+      fetch(base + 'build.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.id || d.id === cur) return;
+          var tried = null;
+          try { tried = sessionStorage.getItem('pcl-tried-build'); } catch (e) {}
+          if (tried === d.id) return;           // 已经为这个版本重载过，CDN 还没更新，放弃
+          try { sessionStorage.setItem('pcl-tried-build', d.id); } catch (e) {}
+          location.reload();
+        })
+        .catch(function () {});
+    })();
   </script>
 </body>
 </html>

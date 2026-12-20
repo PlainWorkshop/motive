@@ -225,7 +225,8 @@ const initial = (initialSlug && manifest.find((m) => m.slug === initialSlug)) ||
       var indexPromise = null;
       function loadIndex() {
         if (!indexPromise) {
-          indexPromise = fetch(BASE + 'search-index.json').then(function (r) { return r.json(); }).then(function (arr) {
+          var BUILD = document.documentElement.getAttribute('data-build') || '';
+          indexPromise = fetch(BASE + 'search-index.json?v=' + BUILD).then(function (r) { return r.json(); }).then(function (arr) {
             arr.forEach(function (x) { promptMap[x.slug] = (x.text || '').toLowerCase(); });
             return promptMap;
           }).catch(function () { return {}; });

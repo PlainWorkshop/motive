@@ -76,7 +76,8 @@ const catCount = cats.length;
     var cardsEl = document.getElementById('cards');
     var base = cardsEl.dataset.base || '/';
     var promptMap = {};
-    fetch(base + 'search-index.json').then(function (r) { return r.json(); }).then(function (arr) {
+    var BUILD = document.documentElement.getAttribute('data-build') || '';
+    fetch(base + 'search-index.json?v=' + BUILD).then(function (r) { return r.json(); }).then(function (arr) {
       arr.forEach(function (x) { promptMap[x.slug] = (x.text || '').toLowerCase(); });
       apply();
     }).catch(function () {});

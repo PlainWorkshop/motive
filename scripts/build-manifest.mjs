@@ -7,6 +7,10 @@ const COMP = path.join(ROOT, 'components');
 const SRC_DATA = path.join(ROOT, 'src', 'data');
 const PUBLIC = path.join(ROOT, 'public');
 
+// 构建版本号：GitHub Actions 传 GITHUB_SHA；本地构建回落到时间戳。
+// 用于给「固定文件名」的资源加 ?v=，避免手机端拿到缓存旧图/旧 demo。
+const BUILD_ID = (process.env.GITHUB_SHA || '').slice(0, 7) || Date.now().toString(36);
+
 const errors = [];
 const seen = new Set();
 
@@ -78,8 +82,8 @@ for (const dir of dirs) {
     css,
     html,
     variants: { react: vreact, vue: vvue },
-    thumbnail: thumbPng ? `${BASE}/thumbnails/${dir}.png` : (thumbSvg ? `${BASE}/thumbnails/${dir}.svg` : ''),
-    demoUrl: `${BASE}/components/${dir}/index.html`,
+    thumbnail: thumbPng ? `${BASE}/thumbnails/${dir}.png?v=${BUILD_ID}` : (thumbSvg ? `${BASE}/thumbnails/${dir}.svg?v=${BUILD_ID}` : ''),
+    demoUrl: `${BASE}/components/${dir}/index.html?v=${BUILD_ID}`,
   });
 }
 
@@ -94,6 +98,10 @@ items.sort((a, b) => a.categoryOrder - b.categoryOrder || a.order - b.order);
 fs.mkdirSync(SRC_DATA, { recursive: true });
 fs.writeFileSync(path.join(SRC_DATA, 'manifest.json'), JSON.stringify(items, null, 2));
 
+// 版本号写两个地方：源码侧给页面内联用，public 侧供前端轮询比对
+fs.writeFileSync(path.join(SRC_DATA, 'build.json'), JSON.stringify({ id: BUILD_ID }));
+fs.writeFileSync(path.join(PUBLIC, 'build.json'), JSON.stringify({ id: BUILD_ID }));
+
 // lightweight search index (name + desc + prompt excerpt)
 const index = items.map((it) => ({
   slug: it.slug, name: it.name, category: it.categoryLabel,
@@ -101,4 +109,4 @@ const index = items.map((it) => ({
 }));
 fs.writeFileSync(path.join(PUBLIC, 'search-index.json'), JSON.stringify(index));
 
-console.log(`manifest ok: ${items.length} components, ${new Set(items.map(i => i.category)).size} categories`);
+console.log(`manifest ok (build ${BUILD_ID}): ${items.length} components, ${new Set(items.map(i => i.category)).size} categories`);
