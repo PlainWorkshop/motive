@@ -325,11 +325,12 @@ body::before{
   background:var(--c-surface);
   -webkit-backdrop-filter:none;backdrop-filter:none;
 }
-.card{box-shadow:none;border:1px solid var(--c-border);border-radius:var(--radius-lg);
+.card{box-shadow:none;border:1px solid var(--c-border);border-radius:var(--radius-lg);padding:10px;
   transition:transform var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease)}
 .card::after{display:none}
 .card:hover{transform:translateY(-1px);box-shadow:none;border-color:var(--c-border-strong)}
-.card-media{background:var(--c-surface-2);border-bottom:1px solid var(--c-border)}
+.card-media{background:var(--c-surface-2);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
+.card-body{padding:12px 6px 6px}
 
 .lib-sidebar{box-shadow:none;border:1px solid var(--c-border);border-radius:var(--radius-lg)}
 .detail{box-shadow:none;border:1px solid var(--c-border);border-radius:var(--radius-xl)}
@@ -383,6 +384,8 @@ body::before{
   .panel-prompt{max-height:none}
 }
 @media(max-width:820px){
+  .card{padding:8px}
+  .card-body{padding:10px 4px 4px}
   .detail-body{padding:var(--space-3) var(--space-4) var(--space-4);gap:var(--space-3)}
   .preview-frame iframe{height:360px}
   .header-inner{height:56px}
