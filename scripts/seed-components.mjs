@@ -1,3 +1,4 @@
+// 注意：源目录 legacy/ 已在合并完成后删除；本脚本仅作历史留存，现在运行会因找不到源文件而失败。
 import fs from 'node:fs';
 import path from 'node:path';
 

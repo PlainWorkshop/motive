@@ -9,7 +9,7 @@
 - **Astro 5**（静态输出，几乎不发客户端 JS）
 - 组件：**原生 HTML + CSS + 最少 JS**，跑在 `sandbox="allow-scripts"` 的 iframe 里（与主站完全隔离）
 - 设计系统：自建 CSS 变量（颜色 / 间距 / 圆角 / 阴影 / 字号 / 缓动），无外部字体、无第三方图标
-- 视觉：iOS 27 风格 **Liquid Glass**——玻璃胶囊顶栏、毛玻璃卡片/侧栏/详情、环境光晕；`prefers-reduced-transparency` / `prefers-contrast` / 不支持 `backdrop-filter` 时自动降级为实色
+- **视觉（UI v2）**：克制中性底 + 单一紫色强调——实色面 + 细边框，不用毛玻璃与重阴影，让组件预览成为页面上唯一亮点；详情页左「预览 + 源码」、右「常驻 Prompt」两栏（Prompt 随滚动固定）；`prefers-reduced-transparency` / `prefers-contrast` 下自动降级
 
 ## 页面
 

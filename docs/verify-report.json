@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T10:02:24.273Z",
+  "at": "2026-12-20T11:03:39.275Z",
   "cwv": {
-    "lcp": 272,
+    "lcp": 156,
     "cls": 0,
-    "ttfb": 9
+    "ttfb": 4
   },
   "results": [
     {
@@ -14,12 +14,12 @@
     {
       "name": "home card count",
       "ok": true,
-      "detail": "14/14"
+      "detail": "37/37"
     },
     {
       "name": "home LCP < 2500ms",
       "ok": true,
-      "detail": "{\"lcp\":272,\"cls\":0,\"ttfb\":9}"
+      "detail": "{\"lcp\":156,\"cls\":0,\"ttfb\":4}"
     },
     {
       "name": "home CLS < 0.1",
@@ -29,7 +29,7 @@
     {
       "name": "home mobile no overflow",
       "ok": true,
-      "detail": "overflow=-15px"
+      "detail": "overflow=0px"
     },
     {
       "name": "page notification-badge",
@@ -182,6 +182,56 @@
       "detail": ""
     },
     {
+      "name": "page like-button",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title like-button",
+      "ok": true,
+      "detail": "点赞 · Motive"
+    },
+    {
+      "name": "  vars like-button",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe like-button",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors like-button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page toast",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title toast",
+      "ok": true,
+      "detail": "提示条 · Motive"
+    },
+    {
+      "name": "  vars toast",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe toast",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors toast",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "page card-resize",
       "ok": true,
       "detail": "200"
@@ -228,6 +278,81 @@
     },
     {
       "name": "  no page errors panel-reveal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page accordion",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title accordion",
+      "ok": true,
+      "detail": "折叠面板 · Motive"
+    },
+    {
+      "name": "  vars accordion",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe accordion",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors accordion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page page-side-by-side",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title page-side-by-side",
+      "ok": true,
+      "detail": "页面左右切换 · Motive"
+    },
+    {
+      "name": "  vars page-side-by-side",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe page-side-by-side",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors page-side-by-side",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page tabs-sliding",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title tabs-sliding",
+      "ok": true,
+      "detail": "滑动标签 · Motive"
+    },
+    {
+      "name": "  vars tabs-sliding",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe tabs-sliding",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors tabs-sliding",
       "ok": true,
       "detail": ""
     },
@@ -298,6 +423,81 @@
     },
     {
       "name": "  no page errors menu-dropdown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page banner-stacking",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title banner-stacking",
+      "ok": true,
+      "detail": "通知堆叠 · Motive"
+    },
+    {
+      "name": "  vars banner-stacking",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe banner-stacking",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors banner-stacking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page plus-menu-morph",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title plus-menu-morph",
+      "ok": true,
+      "detail": "加号菜单变形 · Motive"
+    },
+    {
+      "name": "  vars plus-menu-morph",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe plus-menu-morph",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors plus-menu-morph",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page tooltip",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title tooltip",
+      "ok": true,
+      "detail": "工具提示 · Motive"
+    },
+    {
+      "name": "  vars tooltip",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe tooltip",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors tooltip",
       "ok": true,
       "detail": ""
     },
@@ -404,7 +604,7 @@
     {
       "name": "  canvas liquid-glass-frost",
       "ok": true,
-      "detail": "{\"tile\":[198,198],\"min\":60,\"max\":255}"
+      "detail": "{\"tile\":[198,198],\"min\":67,\"max\":255}"
     },
     {
       "name": "  no page errors liquid-glass-frost",
@@ -452,9 +652,384 @@
       "detail": ""
     },
     {
+      "name": "page number-pop-in",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title number-pop-in",
+      "ok": true,
+      "detail": "数字弹入 · Motive"
+    },
+    {
+      "name": "  vars number-pop-in",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe number-pop-in",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors number-pop-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page reasoning-stream",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title reasoning-stream",
+      "ok": true,
+      "detail": "推理流 · Motive"
+    },
+    {
+      "name": "  vars reasoning-stream",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe reasoning-stream",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors reasoning-stream",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page shimmer-text",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title shimmer-text",
+      "ok": true,
+      "detail": "微光文字 · Motive"
+    },
+    {
+      "name": "  vars shimmer-text",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe shimmer-text",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors shimmer-text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page spinning-counter",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title spinning-counter",
+      "ok": true,
+      "detail": "滚动计数 · Motive"
+    },
+    {
+      "name": "  vars spinning-counter",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe spinning-counter",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors spinning-counter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page streaming-text",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title streaming-text",
+      "ok": true,
+      "detail": "流式文字 · Motive"
+    },
+    {
+      "name": "  vars streaming-text",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe streaming-text",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors streaming-text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page texts-reveal",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title texts-reveal",
+      "ok": true,
+      "detail": "文字逐行揭示 · Motive"
+    },
+    {
+      "name": "  vars texts-reveal",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe texts-reveal",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors texts-reveal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page thinking-states",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title thinking-states",
+      "ok": true,
+      "detail": "思考状态切换 · Motive"
+    },
+    {
+      "name": "  vars thinking-states",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe thinking-states",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors thinking-states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page checkbox-check",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title checkbox-check",
+      "ok": true,
+      "detail": "复选勾选 · Motive"
+    },
+    {
+      "name": "  vars checkbox-check",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe checkbox-check",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors checkbox-check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page input-clear-dissolve",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title input-clear-dissolve",
+      "ok": true,
+      "detail": "输入清除消散 · Motive"
+    },
+    {
+      "name": "  vars input-clear-dissolve",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe input-clear-dissolve",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors input-clear-dissolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page toggle",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title toggle",
+      "ok": true,
+      "detail": "开关 · Motive"
+    },
+    {
+      "name": "  vars toggle",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe toggle",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors toggle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page matrix-loader",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title matrix-loader",
+      "ok": true,
+      "detail": "矩阵加载 · Motive"
+    },
+    {
+      "name": "  vars matrix-loader",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe matrix-loader",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors matrix-loader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page skeleton-reveal",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title skeleton-reveal",
+      "ok": true,
+      "detail": "骨架屏揭示 · Motive"
+    },
+    {
+      "name": "  vars skeleton-reveal",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe skeleton-reveal",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors skeleton-reveal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page avatar-group-hover",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title avatar-group-hover",
+      "ok": true,
+      "detail": "头像组悬停 · Motive"
+    },
+    {
+      "name": "  vars avatar-group-hover",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe avatar-group-hover",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors avatar-group-hover",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page card-tilt",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title card-tilt",
+      "ok": true,
+      "detail": "卡片 3D 倾斜 · Motive"
+    },
+    {
+      "name": "  vars card-tilt",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe card-tilt",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors card-tilt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page learn-more-hover",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "  title learn-more-hover",
+      "ok": true,
+      "detail": "了解更多悬停 · Motive"
+    },
+    {
+      "name": "  vars learn-more-hover",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "  iframe learn-more-hover",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "  no page errors learn-more-hover",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "component mobile no overflow",
       "ok": true,
-      "detail": "overflow=-15px"
+      "detail": "overflow=0px"
     }
   ]
 }

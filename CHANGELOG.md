@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — 2026-12-20
+- **两个项目合并为一个**：旧版纯静态「我的组件库」的 23 个 transitions.dev 免费配方全部迁入 Motive，组件数 14 → **37**（9 个重叠组件保留 Motive 版，不重复收录）；迁移校验通过（32/32 组件的 CSS 变量、`.t-*` 选择器与五件套文件全部覆盖）后旧项目已删除，4322 静态服务下线；上游参考页存档于 `docs/upstream-reference/transitions-dev-archive.html`。
+- 新增 8 个分类：反馈 / 布局 / 浮层 / 材质 / 文本 / 输入 / 加载 / 悬停；首页分类 chips、统计数字（组件数 / 分类数 / 依赖 0）全部改为读 manifest。
+- **UI v2**：去掉满屏渐变与多层毛玻璃，改克制中性底 + 紫色强调（实色面 + 细边框、hover 抬升 1px）；详情页改为左「预览 + 源码」右「常驻 Prompt」两栏，Prompt 面板 sticky；预览画布加细点阵并随左栏撑满；工具栏收成一行。
+- 新增 23 个自包含 demo（`pcl:ready` / `pcl:theme` 契约 + 独立触发按钮）、`meta.json`、`prompt.md`（frontmatter 带 a11y / 可调参数）、`code/styles.css`、`code/markup.html` 与真实截图缩略图。
+- 验收脚本随组件数扩展：`npm run verify` 90 → **205 项**，全通过，CLS 0。
+
 ## 1.3.0 — 2026-12-10
 - 新增 4 个液态玻璃组件：`liquid-glass-panel`、`liquid-glass-capsule`（Canvas 边缘折射）、`liquid-glass-frost`（Frost Veil）、`liquid-glass-crystal`（Clear Crystal）。
 - 新增自动化验收脚本 `npm run verify`（Playwright 78 项：路由/标题/变量/iframe/画布非空/移动端无溢出/页面报错 + LCP/CLS）。
