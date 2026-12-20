@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-20T11:03:39.275Z",
+  "at": "2026-12-20T11:43:59.777Z",
   "cwv": {
     "lcp": 156,
     "cls": 0,
-    "ttfb": 4
+    "ttfb": 3
   },
   "results": [
     {
@@ -19,7 +19,7 @@
     {
       "name": "home LCP < 2500ms",
       "ok": true,
-      "detail": "{\"lcp\":156,\"cls\":0,\"ttfb\":4}"
+      "detail": "{\"lcp\":156,\"cls\":0,\"ttfb\":3}"
     },
     {
       "name": "home CLS < 0.1",
