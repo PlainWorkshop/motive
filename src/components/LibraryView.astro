@@ -50,68 +50,74 @@ const initial = (initialSlug && manifest.find((m) => m.slug === initialSlug)) ||
             <div class="detail-meta" id="d-meta"><span class="tag accent">{initial.categoryLabel}</span><span class="tag">v{initial.version}</span><span class="tag">{initial.deps && initial.deps.length ? initial.deps.join(' · ') : '零依赖'}</span></div>
           </div>
 
-          <div class="preview">
-            <div class="preview-toolbar">
-              <span class="label">实时预览</span>
-              <div class="seg" id="segW" role="group" aria-label="预览宽度">
-                <button type="button" data-w="full" class="is-active" title="自适应宽度">自适应</button>
-                <button type="button" data-w="768" title="平板宽度">768</button>
-                <button type="button" data-w="390" title="手机宽度">390</button>
+          <div class="detail-body">
+            <div class="detail-left">
+              <div class="preview">
+                <div class="preview-toolbar">
+                  <span class="label">实时预览</span>
+                  <div class="seg" id="segW" role="group" aria-label="预览宽度">
+                    <button type="button" data-w="full" class="is-active" title="自适应宽度">自适应</button>
+                    <button type="button" data-w="768" title="平板宽度">768</button>
+                    <button type="button" data-w="390" title="手机宽度">390</button>
+                  </div>
+                  <div class="seg" id="seg" role="group" aria-label="预览主题">
+                    <button type="button" data-t="light" class="is-active">浅色</button>
+                    <button type="button" data-t="dark">深色</button>
+                  </div>
+                  <a class="btn btn-ghost" id="d-open" href={initial.demoUrl} target="_blank" rel="noopener noreferrer">新窗口 ↗</a>
+                </div>
+                <div class="preview-frame">
+                  <iframe id="frame" sandbox="allow-scripts" title="组件实时预览" loading="lazy" src={initial.demoUrl}></iframe>
+                </div>
               </div>
-              <div class="seg" id="seg" role="group" aria-label="预览主题">
-                <button type="button" data-t="light" class="is-active">浅色</button>
-                <button type="button" data-t="dark">深色</button>
-              </div>
-              <a class="btn btn-ghost" id="d-open" href={initial.demoUrl} target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <span class="panel-title">源码</span>
+                  <div class="panel-actions">
+                    <button class="btn" type="button" id="toggleCode">展开 / 收起</button>
+                  </div>
+                </div>
+                <div id="codeWrap" hidden>
+                  <div class="subblock">
+                    <div class="subhead"><span>CSS</span><button class="btn" type="button" data-copy="css">复制</button></div>
+                    <pre class="code-block" id="codeCss">{initial.css}</pre>
+                  </div>
+                  <div class="subblock">
+                    <div class="subhead"><span>HTML</span><button class="btn" type="button" data-copy="html">复制</button></div>
+                    <pre class="code-block" id="codeHtml">{initial.html}</pre>
+                  </div>
+                  <div class="subblock" id="varReactWrap" hidden={!initial.variants || !initial.variants.react}>
+                    <div class="subhead"><span>React</span><button class="btn" type="button" data-copy="react">复制</button></div>
+                    <pre class="code-block" id="codeReact">{initial.variants ? initial.variants.react : ''}</pre>
+                  </div>
+                  <div class="subblock" id="varVueWrap" hidden={!initial.variants || !initial.variants.vue}>
+                    <div class="subhead"><span>Vue</span><button class="btn" type="button" data-copy="vue">复制</button></div>
+                    <pre class="code-block" id="codeVue">{initial.variants ? initial.variants.vue : ''}</pre>
+                  </div>
+                </div>
+              </section>
             </div>
-            <div class="preview-frame">
-              <iframe id="frame" sandbox="allow-scripts" title="组件实时预览" loading="lazy" src={initial.demoUrl}></iframe>
-            </div>
+
+            <aside class="detail-right" aria-label="Prompt 面板">
+              <section class="panel panel-prompt">
+                <div class="panel-head">
+                  <span class="panel-title">Prompt <span class="badge">主</span></span>
+                  <div class="panel-actions">
+                    <button class="btn" type="button" id="copyPrompt">复制</button>
+                    <button class="btn btn-primary" type="button" id="copyAI">复制给 AI</button>
+                  </div>
+                </div>
+                <div class="vars" id="vars" hidden={!(initial.variables && initial.variables.length)}>
+                  {(initial.variables || []).map((v) => (
+                    <div class="var"><label>{v.label || v.key}</label><input type="text" value={String(v.default ?? '')} /></div>
+                  ))}
+                  {(initial.variables && initial.variables.length) ? <div class="vars-hint">修改变量会实时同步到预览，复制时也会带上。</div> : null}
+                </div>
+                <pre class="code-block prompt" id="promptBlock">{initial.prompt}</pre>
+              </section>
+            </aside>
           </div>
-
-          <section class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Prompt <span class="badge">主</span></span>
-              <div class="panel-actions">
-                <button class="btn" type="button" id="copyAI">复制给 AI</button>
-                <button class="btn" type="button" id="copyPrompt">复制 Prompt</button>
-              </div>
-            </div>
-            <div class="vars" id="vars" hidden={!(initial.variables && initial.variables.length)}>
-              {(initial.variables || []).map((v) => (
-                <div class="var"><label>{v.label || v.key}</label><input type="text" value={String(v.default ?? '')} /></div>
-              ))}
-              {(initial.variables && initial.variables.length) ? <div class="vars-hint">修改变量会实时同步到预览，复制时也会带上。</div> : null}
-            </div>
-            <pre class="code-block prompt" id="promptBlock">{initial.prompt}</pre>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <span class="panel-title">源码（次）</span>
-              <div class="panel-actions">
-                <button class="btn" type="button" id="toggleCode">展开 / 收起</button>
-              </div>
-            </div>
-            <div id="codeWrap" hidden>
-              <div class="subblock">
-                <div class="subhead"><span>CSS</span><button class="btn" type="button" data-copy="css">复制</button></div>
-                <pre class="code-block" id="codeCss">{initial.css}</pre>
-              </div>
-              <div class="subblock">
-                <div class="subhead"><span>HTML</span><button class="btn" type="button" data-copy="html">复制</button></div>
-                <pre class="code-block" id="codeHtml">{initial.html}</pre>
-              </div>
-              <div class="subblock" id="varReactWrap" hidden={!initial.variants || !initial.variants.react}>
-                <div class="subhead"><span>React</span><button class="btn" type="button" data-copy="react">复制</button></div>
-                <pre class="code-block" id="codeReact">{initial.variants ? initial.variants.react : ''}</pre>
-              </div>
-              <div class="subblock" id="varVueWrap" hidden={!initial.variants || !initial.variants.vue}>
-                <div class="subhead"><span>Vue</span><button class="btn" type="button" data-copy="vue">复制</button></div>
-                <pre class="code-block" id="codeVue">{initial.variants ? initial.variants.vue : ''}</pre>
-              </div>
-            </div>
-          </section>
         </article>
       </main>
     </div>
