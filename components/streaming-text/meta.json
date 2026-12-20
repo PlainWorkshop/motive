@@ -1,0 +1,16 @@
+{
+  "slug": "streaming-text",
+  "name": "流式文字",
+  "description": "逐词淡入浮现",
+  "category": "text",
+  "categoryLabel": "文本",
+  "categoryOrder": 5,
+  "order": 32,
+  "tags": [
+    "文本",
+    "流式文字"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

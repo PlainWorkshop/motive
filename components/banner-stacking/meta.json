@@ -1,0 +1,16 @@
+{
+  "slug": "banner-stacking",
+  "name": "通知堆叠",
+  "description": "新横幅顶入，旧层后退层叠",
+  "category": "overlay",
+  "categoryLabel": "浮层",
+  "categoryOrder": 3,
+  "order": 25,
+  "tags": [
+    "浮层",
+    "通知堆叠"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "avatar-group-hover",
+  "name": "头像组悬停",
+  "description": "悬停抬升 + 邻近衰减",
+  "category": "hover",
+  "categoryLabel": "悬停",
+  "categoryOrder": 8,
+  "order": 40,
+  "tags": [
+    "悬停",
+    "头像组悬停"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

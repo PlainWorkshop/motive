@@ -1,0 +1,16 @@
+{
+  "slug": "toggle",
+  "name": "开关",
+  "description": "弹性过冲滑块",
+  "category": "input",
+  "categoryLabel": "输入",
+  "categoryOrder": 6,
+  "order": 37,
+  "tags": [
+    "输入",
+    "开关"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

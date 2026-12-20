@@ -1,0 +1,16 @@
+{
+  "slug": "page-side-by-side",
+  "name": "页面左右切换",
+  "description": "横移 + 模糊交叉淡入",
+  "category": "layout",
+  "categoryLabel": "布局",
+  "categoryOrder": 2,
+  "order": 23,
+  "tags": [
+    "布局",
+    "页面左右切换"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

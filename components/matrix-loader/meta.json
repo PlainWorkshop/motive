@@ -1,0 +1,16 @@
+{
+  "slug": "matrix-loader",
+  "name": "矩阵加载",
+  "description": "十六点阵脉冲扫描",
+  "category": "loader",
+  "categoryLabel": "加载",
+  "categoryOrder": 7,
+  "order": 38,
+  "tags": [
+    "加载",
+    "矩阵加载"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

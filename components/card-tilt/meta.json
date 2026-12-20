@@ -1,0 +1,16 @@
+{
+  "slug": "card-tilt",
+  "name": "卡片 3D 倾斜",
+  "description": "跟随指针倾斜 + 光泽扫过",
+  "category": "hover",
+  "categoryLabel": "悬停",
+  "categoryOrder": 8,
+  "order": 41,
+  "tags": [
+    "悬停",
+    "卡片 3D 倾斜"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

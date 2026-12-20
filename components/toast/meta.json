@@ -1,0 +1,16 @@
+{
+  "slug": "toast",
+  "name": "提示条",
+  "description": "上浮 + 缩放 + 模糊淡入",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 21,
+  "tags": [
+    "反馈",
+    "提示条"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

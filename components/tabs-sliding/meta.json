@@ -1,0 +1,16 @@
+{
+  "slug": "tabs-sliding",
+  "name": "滑动标签",
+  "description": "药丸滑块位移 + 宽度过渡",
+  "category": "layout",
+  "categoryLabel": "布局",
+  "categoryOrder": 2,
+  "order": 24,
+  "tags": [
+    "布局",
+    "滑动标签"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

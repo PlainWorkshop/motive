@@ -1,0 +1,16 @@
+{
+  "slug": "spinning-counter",
+  "name": "滚动计数",
+  "description": "逐位滚轮跳动",
+  "category": "text",
+  "categoryLabel": "文本",
+  "categoryOrder": 5,
+  "order": 31,
+  "tags": [
+    "文本",
+    "滚动计数"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

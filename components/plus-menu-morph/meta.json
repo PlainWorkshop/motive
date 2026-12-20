@@ -1,0 +1,16 @@
+{
+  "slug": "plus-menu-morph",
+  "name": "加号菜单变形",
+  "description": "圆角方块展开为菜单",
+  "category": "overlay",
+  "categoryLabel": "浮层",
+  "categoryOrder": 3,
+  "order": 26,
+  "tags": [
+    "浮层",
+    "加号菜单变形"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

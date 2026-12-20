@@ -1,0 +1,16 @@
+{
+  "slug": "thinking-states",
+  "name": "思考状态切换",
+  "description": "文字上下模糊交换",
+  "category": "text",
+  "categoryLabel": "文本",
+  "categoryOrder": 5,
+  "order": 34,
+  "tags": [
+    "文本",
+    "思考状态切换"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

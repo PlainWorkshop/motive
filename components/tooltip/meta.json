@@ -1,0 +1,16 @@
+{
+  "slug": "tooltip",
+  "name": "工具提示",
+  "description": "延迟淡入 + 轻微缩放",
+  "category": "overlay",
+  "categoryLabel": "浮层",
+  "categoryOrder": 3,
+  "order": 27,
+  "tags": [
+    "浮层",
+    "工具提示"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "number-pop-in",
+  "name": "数字弹入",
+  "description": "逐位位移模糊弹入",
+  "category": "text",
+  "categoryLabel": "文本",
+  "categoryOrder": 5,
+  "order": 28,
+  "tags": [
+    "文本",
+    "数字弹入"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

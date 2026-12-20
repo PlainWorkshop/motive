@@ -1,0 +1,16 @@
+{
+  "slug": "learn-more-hover",
+  "name": "了解更多悬停",
+  "description": "箭头滑出 + 分裂张开",
+  "category": "hover",
+  "categoryLabel": "悬停",
+  "categoryOrder": 8,
+  "order": 42,
+  "tags": [
+    "悬停",
+    "了解更多悬停"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

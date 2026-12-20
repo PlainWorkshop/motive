@@ -1,0 +1,16 @@
+{
+  "slug": "texts-reveal",
+  "name": "文字逐行揭示",
+  "description": "逐行上浮 + 模糊",
+  "category": "text",
+  "categoryLabel": "文本",
+  "categoryOrder": 5,
+  "order": 33,
+  "tags": [
+    "文本",
+    "文字逐行揭示"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

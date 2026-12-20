@@ -1,0 +1,16 @@
+{
+  "slug": "accordion",
+  "name": "折叠面板",
+  "description": "高度展开收起 + 箭头翻转",
+  "category": "layout",
+  "categoryLabel": "布局",
+  "categoryOrder": 2,
+  "order": 22,
+  "tags": [
+    "布局",
+    "折叠面板"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}

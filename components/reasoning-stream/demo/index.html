@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推理流 · 预览</title>
+<style>
+:root{--pg-bg:#f4f5f7;--pg-ink:#191b21;--pg-sub:#6b7280;--pg-line:rgba(16,24,40,.1);--pg-btn:#ffffff;
+--text:var(--pg-ink);--text-muted:var(--pg-sub);--card-bg:var(--pg-btn);--card-border:var(--pg-line);
+--code-bg:color-mix(in srgb,var(--pg-ink) 6%,transparent);--card-shadow:0 8px 24px -14px rgba(16,24,40,.35)}
+html[data-theme="dark"]{--pg-bg:#0e1014;--pg-ink:#e7e9ef;--pg-sub:#98a1b0;--pg-line:rgba(255,255,255,.12);--pg-btn:#1a1e26;
+--code-bg:rgba(255,255,255,.08);--card-shadow:0 8px 24px -14px rgba(0,0,0,.7)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--pg-bg);color:var(--pg-ink);display:flex;flex-direction:column;transition:background .22s,color .22s}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:26px;min-height:0;overflow:hidden;
+background-image:radial-gradient(circle,color-mix(in srgb,var(--pg-ink) 8%,transparent) 1px,transparent 1px);background-size:18px 18px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;border-top:1px solid var(--pg-line)}
+.bar button{cursor:pointer;font:500 13px inherit;padding:7px 14px;border-radius:9px;border:1px solid var(--pg-line);background:var(--pg-btn);color:var(--pg-ink)}
+.bar button:hover{filter:brightness(.97)}
+.bar .hint{font-size:12px;color:var(--pg-sub)}
+
+/* ---- 组件 CSS（与 code/styles.css 同源） ---- */
+:root {
+  --reason-hold: 840ms;
+  --reason-step: 500ms;
+  --reason-lines: 2;
+  --reason-fade: 28px;
+  --reason-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-reason { position: relative; overflow: hidden; }
+.t-reason-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    transparent 0,
+    black var(--reason-fade),
+    black calc(100% - var(--reason-fade)),
+    transparent 100%);
+  mask-image: linear-gradient(
+    transparent 0,
+    black var(--reason-fade),
+    black calc(100% - var(--reason-fade)),
+    transparent 100%);
+}
+.t-reason-scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transform: translateY(0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-reason-scroll { transition: none !important; transform: none !important; }
+}
+
+/* ---- 演示专用基础视觉 ---- */
+/* 新增 23 个组件的演示基础样式
+   transitions.dev 免费配方只提供动效（transitions），尺寸 / 颜色 / 排版这些
+   静态视觉由这里补齐，与卡片自身的配色变量保持一致。 */
+
+/* ---------- 折叠面板 ---------- */
+.t-acc {
+  width: 200px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.t-acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.t-acc-chevron { display: inline-flex; color: var(--text-muted); }
+.t-acc-panel-inner {
+  padding: 0 12px 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- 头像组悬停 ---------- */
+.t-avatar-group { display: flex; align-items: center; }
+.t-avatar-group .t-avatar {
+  width: 34px;
+  height: 34px;
+  margin-left: -8px;
+  border-radius: 999px;
+  border: 2px solid var(--card-bg);
+  background: var(--code-bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.t-avatar-group .t-avatar:first-child { margin-left: 0; }
+
+/* ---------- 通知堆叠 ---------- */
+.t-stack { width: 220px; height: 118px; }
+.t-stack-banner {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.t-stack-banner span { display: block; color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+
+/* ---------- 卡片 3D 倾斜 ---------- */
+.t-tilt { width: 190px; height: 110px; cursor: pointer; }
+.t-tilt-card {
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  background: linear-gradient(150deg, var(--card-bg), var(--code-bg));
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: flex-end;
+}
+.t-tilt-card small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 400; }
+
+/* ---------- 复选勾选 ---------- */
+.t-check {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1.5px solid var(--card-border);
+  border-radius: 9px;
+  color: var(--card-bg);
+  cursor: pointer;
+}
+.t-check svg { width: 16px; height: 16px; fill: none; }
+.t-check svg path { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.t-check[aria-checked="true"] { background: var(--text); border-color: var(--text); }
+
+/* ---------- 输入清除消散 ---------- */
+.t-clear {
+  width: 200px;
+  height: 40px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+.t-clear > input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+.t-clear-placeholder { color: var(--text-muted); transition: opacity 200ms ease; }
+.t-clear-mirror span { display: inline-block; }
+.t-clear.is-clearing .t-clear-mirror span {
+  animation: demo-clear-out var(--clear-out-dur, 400ms) var(--clear-out-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+@keyframes demo-clear-out {
+  to { opacity: 0; transform: translateY(var(--clear-out-fly, 12px)); filter: blur(var(--clear-blur, 2px)); }
+}
+
+/* ---------- 了解更多悬停 ---------- */
+.t-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.t-learn-chevron svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+/* CSS 里悬停走 :hover，按钮触发时用等价类复现 */
+.t-learn.force-hover .t-learn-chevron {
+  transform: translateX(var(--learn-shift));
+  transition-duration: var(--learn-in);
+}
+.t-learn.force-hover .t-learn-arm { transition-duration: var(--learn-in); }
+.t-learn.force-hover .t-learn-arm-top { transform: rotate(var(--learn-spread)); }
+.t-learn.force-hover .t-learn-arm-bot { transform: rotate(calc(var(--learn-spread) * -1)); }
+
+/* ---------- 点赞 ---------- */
+.t-like {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.t-like-icon { display: inline-flex; }
+.t-like-heart { width: 18px; height: 18px; display: block; }
+.t-like-heart path { stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---------- 矩阵加载 ---------- */
+.t-matrix { margin: 0 auto; }
+
+/* ---------- 数字弹入 ---------- */
+.t-digit-group { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+
+/* ---------- 页面左右切换 ---------- */
+.t-page-slide { width: 200px; height: 110px; }
+.t-page {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+.t-page span { display: block; color: var(--text-muted); font-size: 11px; font-weight: 400; margin-top: 4px; }
+
+/* ---------- 加号菜单变形 ---------- */
+.t-morph {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  align-self: flex-end;
+}
+.t-morph-menu { display: flex; flex-direction: column; gap: 2px; padding: 8px; }
+.t-morph-menu button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.t-morph-menu button:hover { background: var(--code-bg); }
+.t-morph-plus { color: var(--text); }
+
+/* ---------- 推理流 ---------- */
+.t-reason { width: 210px; height: 110px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; }
+.t-reason-text { padding: 12px; color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+.t-reason-text p { margin: 0 0 6px; }
+
+/* ---------- 微光文字 ---------- */
+.t-shimmer { font-size: 16px; font-weight: 500; }
+.t-shimmer.restart::before { animation: none; }
+
+/* ---------- 骨架屏揭示 ---------- */
+.t-skel { width: 200px; height: 84px; }
+.t-skel-skeleton > * { border-radius: 8px; background: var(--code-bg); }
+.t-skel-skeleton .bar { height: 10px; margin-bottom: 8px; }
+.t-skel-skeleton .bar.w60 { width: 60%; }
+.t-skel-skeleton .block { height: 34px; }
+.t-skel-content { padding: 10px; box-sizing: border-box; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card-bg); }
+.t-skel-content strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 4px; }
+.t-skel-content small { font-size: 11px; color: var(--text-muted); }
+
+/* ---------- 滚动计数 ---------- */
+.t-reel { font-size: 28px; font-weight: 600; color: var(--text); }
+
+/* ---------- 流式文字 ---------- */
+.t-stream { width: 210px; font-size: 12px; line-height: 1.7; color: var(--text); }
+
+/* ---------- 滑动标签 ---------- */
+.t-tabs { font-size: 13px; }
+.t-tab { font: inherit; }
+
+/* ---------- 文字逐行揭示 ---------- */
+.t-stagger { text-align: center; }
+.t-stagger-line { font-size: 15px; color: var(--text); }
+.t-stagger-line--2 { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ---------- 思考状态 ---------- */
+.t-think { font-size: 14px; color: var(--text); }
+
+/* ---------- 提示条 ---------- */
+.t-toast {
+  width: 210px;
+  padding: 11px 13px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  font-size: 12px;
+}
+.t-toast .dot { width: 7px; height: 7px; border-radius: 999px; background: #10b981; flex: none; }
+
+/* ---------- 开关 ---------- */
+.t-toggle {
+  width: 44px;
+  height: 26px;
+  padding: 2px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  background: var(--code-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.t-toggle[data-on="true"] { background: var(--text); border-color: var(--text); }
+.t-toggle-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* 常驻动效的暂停开关（WCAG 2.2.2）——只冻住一直在跑的循环动画，
+   不影响用户点 Animate 触发的短动效。 */
+html.pause-ambient .card-stage .t-shimmer::before,
+html.pause-ambient .card-stage .t-matrix i,
+html.pause-ambient .card-stage .t-think-text::before {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 工具提示 ---------- */
+.t-tt-trigger {
+  padding: 8px 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.t-tt-wrap.force-hover .t-tt {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition-duration: var(--tt-in-dur);
+  transition-timing-function: var(--tt-in-ease);
+  transition-delay: var(--tt-delay);
+}
+
+</style>
+</head>
+<body>
+<main class="stage">
+<div class="t-reason">
+      <div class="t-reason-viewport">
+        <div class="t-reason-scroll">
+          <div class="t-reason-text">
+            <p>先确认输入结构：文本、JSON 与空值三类。</p>
+            <p>再判断分支覆盖率，缺少空值分支。</p>
+            <p>补一个早返回，避免深层嵌套。</p>
+            <p>最后核对返回类型是否一致。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+</main>
+<footer class="bar"><button id="act" type="button">向下滚动</button><span class="hint">滚动查看推理过程</span></footer>
+<script>
+(function(){
+  function applyTheme(t){ if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t); }
+  addEventListener('message', function(e){ var d=e.data||{}; if(d && d.type==='pcl:theme'){ applyTheme(d.value); } });
+  try { parent.postMessage({type:'pcl:ready'}, '*'); } catch(err){}
+
+  var el = document.querySelector('.stage');
+
+  var __init = (el) => {
+      const scroll = el.querySelector('.t-reason-scroll');
+      if (!scroll) return;
+      scroll.style.transition = 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
+      scroll.__offset = 0;
+    };
+  var __animate = (el) => {
+      const scroll = el.querySelector('.t-reason-scroll');
+      if (!scroll) return;
+      scroll.__offset = (scroll.__offset || 0) + 22;
+      const max = Math.max(0, scroll.scrollHeight - 90);
+      if (scroll.__offset > max) {
+        scroll.style.transition = 'none';
+        scroll.__offset = 0;
+        scroll.style.transform = 'translateY(0)';
+        void scroll.offsetWidth;
+        scroll.style.transition = 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
+        return;
+      }
+      scroll.style.transform = 'translateY(' + (-scroll.__offset) + 'px)';
+    };
+
+  if (__init) { try { __init(el); } catch(e) { console.error('init', e); } }
+  var act = document.getElementById('act');
+  act.addEventListener('click', function(){ try { __animate(el); } catch(e) { console.error('animate', e); } });
+})();
+</script>
+</body>
+</html>

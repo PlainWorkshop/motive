@@ -1,0 +1,16 @@
+{
+  "slug": "like-button",
+  "name": "点赞",
+  "description": "心形填充 + 粒子迸发",
+  "category": "feedback",
+  "categoryLabel": "反馈",
+  "categoryOrder": 1,
+  "order": 20,
+  "tags": [
+    "反馈",
+    "点赞"
+  ],
+  "target": "vanilla-html",
+  "deps": [],
+  "version": "1.0.0"
+}
